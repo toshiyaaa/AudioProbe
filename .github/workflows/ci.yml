@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    name: Linux (Fedora, native build + tests)
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - name: Install build dependencies
+        run: >
+          dnf install -y --setopt=install_weak_deps=False
+          git gcc-c++ cmake ninja-build pkgconf-pkg-config
+          qt6-qtbase-devel qt6-qttools-devel qt6-linguist openssl-devel
+          pulseaudio-libs-devel pipewire-jack-audio-connection-kit-devel alsa-lib-devel
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  flatpak:
+    name: Linux (Flatpak)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install flatpak-builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+      - name: Build Flatpak
+        run: >
+          flatpak-builder --user --force-clean --install-deps-from=flathub
+          --repo=repo build-flatpak flatpak/io.github.toshiyaaa.AudioProbe.yml
+      - name: Bundle
+        run: flatpak build-bundle repo AudioProbe.flatpak io.github.toshiyaaa.AudioProbe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AudioProbe-flatpak
+          path: AudioProbe.flatpak
+
+  windows:
+    name: Windows 11 (build + tests)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.*'
+          arch: win64_msvc2022_64
+          cache: true
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

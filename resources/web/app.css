@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* The same colours as the application (always dark). */
+:root {
+  --window: #14171f; --surface: #1c202a; --field: #252935; --plot: #161921; --border: #303545;
+  --text: #ffffff; --accent: #2ed3bf; --accent-text: #0d1b1c; --stop: #ff6b8b; --warning: #ffb84d; --error: #ff5c6c;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--window); color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", "Yu Gothic UI", "Noto Sans CJK JP", sans-serif; }
+header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; flex-wrap: wrap;
+  background: var(--surface); border-bottom: 1px solid var(--border); }
+header .app { font-weight: 700; font-size: 1.15em; }
+main { padding: 12px; max-width: 1100px; margin: 0 auto; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+.narrow { max-width: 420px; margin: 40px auto; }
+h1 { font-size: 1.2em; margin: 0 0 8px; }
+.chip { background: var(--field); border: 1px solid var(--border); border-radius: 10px; padding: 3px 10px; font-size: .9em; }
+.chip.accent { border-color: var(--accent); }
+.chip.rec { border-color: var(--stop); }
+.caption { font-size: .9em; }
+.title { font-weight: 700; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.grow { flex: 1; }
+.notice { background: rgba(90, 169, 255, .14); border: 1px solid #5aa9ff; border-radius: 12px; padding: 8px 14px; }
+.error { color: var(--error); }
+button { font: inherit; color: var(--text); cursor: pointer; border-radius: 16px; min-height: 36px; padding: 0 16px;
+  background: var(--field); border: 1px solid var(--border); }
+button.primary { background: var(--accent); color: var(--accent-text); border: none; font-weight: 700; min-height: 44px; border-radius: 22px; }
+button.secondary { font-weight: 600; }
+button.secondary.on { border-color: var(--stop); color: var(--stop); }
+button:disabled { opacity: .45; cursor: default; }
+form { display: flex; flex-direction: column; gap: 10px; }
+input { font: inherit; font-size: 1.6em; letter-spacing: .3em; text-align: center; color: var(--text);
+  background: var(--field); border: 1px solid var(--border); border-radius: 12px; padding: 8px; }
+.tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.tabs button { border-radius: 18px; }
+.tabs button.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+.tab { display: none; }
+.tab.active { display: block; }
+.meters { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.meter { background: var(--plot); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; border-left-width: 5px; }
+.meter .name { font-size: .85em; }
+.meter .symbol { font-weight: 700; font-size: 1.1em; }
+.meter .symbol sub { color: var(--accent); font-weight: 600; font-size: .8em; vertical-align: baseline; margin-left: 2px; }
+.meter .value { font-size: 2.3em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.meter .unit { font-size: .85em; margin-left: 4px; }
+.meter .note { font-size: .8em; color: var(--warning); min-height: 1.2em; }
+canvas { width: 100%; display: block; background: var(--plot); border-radius: 10px; margin-bottom: 8px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .9em; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 4px; border-radius: 2px;
+  background: var(--c); margin-right: 6px; vertical-align: middle; }
+.timer .row { margin-bottom: 4px; }

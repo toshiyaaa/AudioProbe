@@ -1,0 +1,20 @@
+# Build output
+/build*/
+/build-flatpak/
+/.flatpak-builder/
+/repo/
+*.flatpak
+
+# Editors / tools
+/.vscode/
+/.idea/
+/.cache/
+CMakeUserPresets.json
+*.user
+
+# Local only
+/snapshots/
+
+# Internal planning notes (kept outside the public repository)
+/CLAUDE.md
+/REQUIREMENTS.md

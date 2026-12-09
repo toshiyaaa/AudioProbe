@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AudioProbe</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <img src="icon.png" alt="" width="28" height="28">
+  <span class="app">AudioProbe</span>
+  <span id="device" class="chip"></span>
+  <span id="timerChip" class="chip accent" hidden></span>
+  <span id="logChip" class="chip rec" hidden></span>
+</header>
+
+<main>
+  <section id="login" class="card narrow" hidden>
+    <h1 data-t="viewerTitle"></h1>
+    <p data-t="loginText"></p>
+    <form id="loginForm">
+      <label for="code" data-t="code"></label>
+      <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+      <button type="submit" class="primary" data-t="connect"></button>
+    </form>
+    <p id="loginError" class="error" hidden></p>
+  </section>
+
+  <section id="viewer" hidden>
+    <p id="stopped" class="notice" hidden data-t="stopped"></p>
+    <nav class="tabs">
+      <button type="button" data-tab="spl" data-t="tabSpl"></button>
+      <button type="button" data-tab="spectrum" data-t="tabSpectrum"></button>
+      <button type="button" data-tab="transfer" data-t="tabTransfer"></button>
+    </nav>
+
+    <div id="tab-spl" class="tab card">
+      <div class="row">
+        <span id="elapsed" class="caption"></span>
+        <span class="grow"></span>
+        <button type="button" id="logButton" class="secondary"></button>
+      </div>
+      <div id="meters" class="meters"></div>
+      <p id="splEmpty" class="caption" hidden data-t="noMics"></p>
+    </div>
+
+    <div id="tab-spectrum" class="tab card">
+      <div class="row"><span id="spectrumTitle" class="caption"></span></div>
+      <canvas id="spectrumCanvas" height="300"></canvas>
+      <div id="spectrumLegend" class="legend"></div>
+    </div>
+
+    <div id="tab-transfer" class="tab card">
+      <div class="row">
+        <span class="caption" data-t="magnitude"></span>
+        <span class="grow"></span>
+        <button type="button" id="captureButton" class="secondary" data-t="capture"></button>
+      </div>
+      <canvas id="transferCanvas" height="300"></canvas>
+      <canvas id="coherenceCanvas" height="110"></canvas>
+      <div id="transferLegend" class="legend"></div>
+      <p id="transferEmpty" class="caption" hidden data-t="noTransfer"></p>
+    </div>
+
+    <div class="card timer">
+      <div class="row">
+        <span class="title" data-t="timer"></span>
+        <span id="timerText" class="caption grow"></span>
+        <button type="button" id="timerButton" class="secondary"></button>
+      </div>
+      <p class="caption" data-t="timerNote"></p>
+    </div>
+
+    <p id="actionMessage" class="notice" hidden></p>
+  </section>
+</main>
+</body>
+</html>

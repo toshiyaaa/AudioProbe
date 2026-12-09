@@ -1,0 +1,7 @@
+# Keep LF on every platform (the project is developed on Linux and Windows).
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Bundled exactly as published (line endings included).
+third_party/asiosdk/** -text

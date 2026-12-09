@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioProbe User Manual</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<main>
+
+<section class="cover">
+  <h1 class="first">AudioProbe</h1>
+  <p class="sub">User manual — how to use it, and how to think about acoustic measurement</p>
+  <p>AudioProbe is a measurement application that makes the "character" of loudspeakers and spaces visible. This manual does not only explain the buttons: it explains, step by step and with everyday comparisons, <b>what each graph shows</b>, <b>why you measure it</b> and <b>how to read the result</b>. The aim is that someone new to live sound and installation work can measure on their own, from load-in to soundcheck.</p>
+  <p class="edition">English edition · All screen examples show synthetic signals generated for this manual.</p>
+  <svg width="220" height="120" viewBox="0 0 220 120" aria-hidden="true">
+    <g fill="#2ed3bf" opacity="0.85">
+      <rect x="6" y="70" width="14" height="44" rx="3"/><rect x="26" y="52" width="14" height="62" rx="3"/>
+      <rect x="46" y="40" width="14" height="74" rx="3"/><rect x="66" y="46" width="14" height="68" rx="3"/>
+      <rect x="86" y="34" width="14" height="80" rx="3"/><rect x="106" y="42" width="14" height="72" rx="3"/>
+      <rect x="126" y="38" width="14" height="76" rx="3"/><rect x="146" y="50" width="14" height="64" rx="3"/>
+      <rect x="166" y="62" width="14" height="52" rx="3"/><rect x="186" y="78" width="14" height="36" rx="3"/>
+    </g>
+    <path d="M4 60 C40 20, 70 50, 110 30 S180 40, 216 18" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+</section>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#intro">Introduction</a></li>
+    <li><a href="#basics">Basics of acoustic measurement</a></li>
+    <li><a href="#prepare">Preparation: equipment and connections</a></li>
+    <li><a href="#settings">Setup and settings</a></li>
+    <li><a href="#screen">The screen and common operations</a></li>
+    <li><a href="#rta">Spectrum (RTA)</a></li>
+    <li><a href="#transfer">Transfer function</a></li>
+    <li><a href="#spl">Sound level</a></li>
+    <li><a href="#impulse">Impulse response (room acoustics)</a></li>
+    <li><a href="#custom">Custom screen and arranging graphs</a></li>
+    <li><a href="#snapshot">Snapshots (before and after)</a></li>
+    <li><a href="#files">Choose by purpose, saving, reports, timer, web viewer</a></li>
+    <li><a href="#recipes">Measurement recipes</a></li>
+    <li><a href="#trouble">Common problems and fixes</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ 1 -->
+<h1 id="intro"><span class="no">1</span>Introduction</h1>
+
+<h2>What AudioProbe does</h2>
+<p>Connect an audio interface and a measurement microphone to your computer, and AudioProbe makes four kinds of measurement. Switch between them with the tabs at the top.</p>
+<table>
+  <tr><th style="width:22%">Tab</th><th>What it tells you</th><th style="width:30%">Think of it as</th></tr>
+  <tr><td><span class="ui">Spectrum</span></td><td>How much of each frequency, from low to high, is in the sound playing right now (RTA: real-time analyser)</td><td>The "nutrition label" of a sound</td></tr>
+  <tr><td><span class="ui">Transfer function</span></td><td>How the loudspeaker and the venue changed the sound (frequency response, phase, delay). The heart of system tuning</td><td>Checking "what was sent" against "what arrived"</td></tr>
+  <tr><td><span class="ui">Sound level</span></td><td>How loud the sound is (dB SPL), how it changes over time, its average and maximum</td><td>A sound level meter with a notebook</td></tr>
+  <tr><td><span class="ui">Impulse response</span></td><td>The acoustics of the space: reverberation time, clarity, speech intelligibility</td><td>The "fingerprint" of a space</td></tr>
+</table>
+<p>There is also a <span class="ui">Custom</span> screen that puts graphs of different measurements side by side, <span class="ui">Snapshots</span> that remember a moment for comparison, a <span class="ui">PDF report</span> of everything measured, and a <span class="ui">Web viewer</span> to follow the results on a phone.</p>
+
+<h2>How to read this manual</h2>
+<ul>
+  <li>If you are new to measuring, start with <a href="#basics">chapter 2, "Basics"</a>. Once you understand what the graphs mean, the numbers on the screen start to make sense.</li>
+  <li>If you want to measure right away, prepare with <a href="#prepare">chapter 3</a> and <a href="#settings">chapter 4</a>, then pick a recipe in <a href="#recipes">chapter 13</a>.</li>
+  <li>Every button and setting on the screen has a <span class="ui">?</span>. Press it for a detailed explanation on the spot, written in the same spirit as this manual.</li>
+</ul>
+<div class="box note"><span class="t">Conventions</span>
+Names of buttons and settings are shown <span class="ui">like this</span>. Menus are written as "<span class="ui">Settings</span> → <span class="ui">I/O setup…</span>".<br>
+The <b>Think of it this way</b> boxes (💡) replace a difficult idea with something familiar. They put understanding before precision.</div>
+
+<!-- ============================================================ 2 -->
+<h1 id="basics"><span class="no">2</span>Basics of acoustic measurement</h1>
+<p>This chapter explains, with as little mathematics as possible, the ideas you need to read the measurement screens. It is a little long, but once you have it, every graph can be read the same way.</p>
+
+<h2>2.1 Sound and frequency</h2>
+<p>Sound is a tiny vibration of the air. The number of vibrations per second is the <b>frequency</b>, measured in <b>Hz (hertz)</b>. Few vibrations sound low, many sound high. Human hearing covers roughly <b>20 Hz to 20,000 Hz (20 kHz)</b>.</p>
+<figure>
+<svg viewBox="0 0 900 210" width="900" role="img" aria-label="Frequency scale with examples">
+  <rect x="40" y="40" width="820" height="56" rx="10" fill="#f3f6fa" stroke="#d9dee8"/>
+  <rect x="40" y="40" width="246" height="56" rx="10" fill="#e3f6f3"/>
+  <rect x="286" y="40" width="328" height="56" fill="#efeafd"/>
+  <rect x="614" y="40" width="246" height="56" rx="10" fill="#fff4dc"/>
+  <text x="163" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="#12a594">Low</text>
+  <text x="450" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="#7b61d6">Middle</text>
+  <text x="737" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="#c98200">High</text>
+  <g font-size="14" fill="#1d2330" text-anchor="middle">
+    <line x1="40" y1="96" x2="40" y2="108" stroke="#566074"/><text x="40" y="126">20</text>
+    <line x1="122" y1="96" x2="122" y2="108" stroke="#566074"/><text x="122" y="126">40</text>
+    <line x1="204" y1="96" x2="204" y2="108" stroke="#566074"/><text x="204" y="126">80</text>
+    <line x1="286" y1="96" x2="286" y2="108" stroke="#566074"/><text x="286" y="126">160</text>
+    <line x1="368" y1="96" x2="368" y2="108" stroke="#566074"/><text x="368" y="126">315</text>
+    <line x1="450" y1="96" x2="450" y2="108" stroke="#566074"/><text x="450" y="126">630</text>
+    <line x1="532" y1="96" x2="532" y2="108" stroke="#566074"/><text x="532" y="126">1.25k</text>
+    <line x1="614" y1="96" x2="614" y2="108" stroke="#566074"/><text x="614" y="126">2.5k</text>
+    <line x1="696" y1="96" x2="696" y2="108" stroke="#566074"/><text x="696" y="126">5k</text>
+    <line x1="778" y1="96" x2="778" y2="108" stroke="#566074"/><text x="778" y="126">10k</text>
+    <line x1="860" y1="96" x2="860" y2="108" stroke="#566074"/><text x="860" y="126">20k Hz</text>
+  </g>
+  <g font-size="13" fill="#566074">
+    <text x="70" y="160">Kick drum, bass</text><text x="70" y="178">(weight you feel)</text>
+    <text x="330" y="160">Voices, the body of instruments</text><text x="330" y="178">(weight and presence)</text>
+    <text x="560" y="160">Consonants (1–4 kHz: understanding words)</text><text x="640" y="178">Cymbals, breath, "air"</text>
+  </g>
+  <text x="450" y="24" text-anchor="middle" font-size="14" fill="#566074">Each step doubles the frequency (one octave)</text>
+</svg>
+<figcaption>Figure 2-1　The frequency scale. The horizontal axis of AudioProbe's graphs is laid out the same way.</figcaption>
+</figure>
+<p>The horizontal axis of AudioProbe's graphs spaces 20 Hz to 20 kHz in <b>doublings</b> (a logarithmic scale). The step from one frequency to twice that frequency is <b>one octave</b>.</p>
+<div class="box analogy"><span class="t">Think of it this way: a piano keyboard</span>
+From one C to the next C on a piano is one octave, and the frequency exactly doubles. The keys for low C and high C are the same width. The graph axis works like the keyboard: the lowest octave (20→40 Hz) and the highest octave (10→20 kHz) take the same width. The numbers make the highs look huge, but to the ear each is just "one octave".</div>
+
+<h2>2.2 Decibels (dB) — a ruler that adds instead of multiplies</h2>
+<p>From the quietest sound we can hear to a painfully loud one, the sound pressure grows about a million times; a whisper and a rock concert alone differ about 10,000 times. Plain numbers would have far too many digits, so we use the <b>decibel (dB)</b>, which turns "how many times larger" into a simple addition.</p>
+<table>
+  <tr><th>Change in dB</th><th>Sound pressure (voltage)</th><th>How it sounds</th></tr>
+  <tr><td class="num">+1 dB</td><td>about 1.12 ×</td><td>Just noticeable when listening carefully</td></tr>
+  <tr><td class="num">+3 dB</td><td>about 1.4 × (twice the energy)</td><td>A noticeable difference. Doubling the amplifier power gives +3 dB. Two identical boxes playing the same signal give up to +6 dB where they arrive in step (low frequencies, equal distance) and about +3 dB on average where they do not</td></tr>
+  <tr><td class="num">+6 dB</td><td>2 ×</td><td>Clearly louder. Doubling the distance gives about −6 dB (point source without reflections, inverse square law; less indoors in reverberant places and near a line array)</td></tr>
+  <tr><td class="num">+10 dB</td><td>about 3.2 ×</td><td>Sounds roughly "twice as loud"</td></tr>
+  <tr><td class="num">+20 dB</td><td>10 ×</td><td>A completely different loudness</td></tr>
+</table>
+<div class="box analogy"><span class="t">Think of it this way: a staircase</span>
+A dB value is "how many steps you climbed". Each step makes the sound larger by the same proportion. Six steps up from a quiet sound or six steps up from a loud one is "twice" either way. So when a graph shows "6 dB higher here", you can read it as "twice the sound pressure (voltage)" at any loudness. "Twice as loud" to the ear is about +10 dB.</div>
+
+<h3>Every dB has a reference</h3>
+<p>A dB value always compares with something (its reference). In AudioProbe you meet three kinds.</p>
+<table>
+  <tr><th style="width:18%">Written as</th><th>Reference</th><th>Where you see it</th></tr>
+  <tr><td><b>dBFS</b></td><td>The largest digital value (full scale). 0 dBFS is the ceiling; nothing above it can be recorded (clipping). Values are normally negative. The margin below the ceiling is the <b>headroom</b></td><td>Input meters, the spectrum of an uncalibrated mic</td></tr>
+  <tr><td><b>dB SPL</b></td><td>The quietest pressure a person can hear (20 µPa). 0 dB SPL is the edge of hearing</td><td>The sound level screen, the spectrum of a calibrated mic</td></tr>
+  <tr><td><b>dB</b> (no reference)</td><td>A ratio of two things. 0 dB means "the same"</td><td>The transfer function (how much louder than the reference), differences</td></tr>
+</table>
+<figure>
+<svg viewBox="0 0 900 300" width="900" role="img" aria-label="Examples of sound pressure levels">
+  <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#12a594"/><stop offset="0.6" stop-color="#c98200"/><stop offset="1" stop-color="#e0466b"/></linearGradient></defs>
+  <rect x="60" y="120" width="780" height="26" rx="13" fill="url(#g1)"/>
+  <g font-size="14" text-anchor="middle" fill="#1d2330">
+    <line x1="60" y1="110" x2="60" y2="156" stroke="#1d2330"/><text x="60" y="176">0</text>
+    <line x1="255" y1="110" x2="255" y2="156" stroke="#1d2330"/><text x="255" y="176">30</text>
+    <line x1="450" y1="110" x2="450" y2="156" stroke="#1d2330"/><text x="450" y="176">60</text>
+    <line x1="612" y1="110" x2="612" y2="156" stroke="#1d2330"/><text x="612" y="176">85</text>
+    <line x1="671" y1="110" x2="671" y2="156" stroke="#1d2330"/><text x="671" y="176">94</text>
+    <line x1="710" y1="110" x2="710" y2="156" stroke="#1d2330"/><text x="710" y="176">100</text>
+    <line x1="840" y1="110" x2="840" y2="156" stroke="#1d2330"/><text x="840" y="176">120 dB SPL</text>
+  </g>
+  <g font-size="13" fill="#566074" text-anchor="middle">
+    <text x="60" y="96">Edge of hearing</text>
+    <text x="255" y="96">Quiet library</text>
+    <text x="450" y="96">Conversation</text>
+    <text x="612" y="70">Hearing damage</text><text x="612" y="88">with long exposure</text>
+    <text x="671" y="210">Sound calibrator</text><text x="671" y="228">(1 Pa)</text>
+    <text x="740" y="70">Loud concert</text>
+    <text x="840" y="96">Painful</text>
+  </g>
+</svg>
+<figcaption>Figure 2-2　Typical sound pressure levels (dB SPL).</figcaption>
+</figure>
+
+<h3>Calibration links dBFS to dB SPL</h3>
+<p>The microphone turns air pressure into electricity, and the interface turns electricity into numbers. So all AudioProbe knows directly is <b>dBFS</b> (the size of the numbers). To read them as <b>dB SPL</b> (air pressure), you must measure once "what dB SPL corresponds to 0 dBFS". That is the <span class="ui">SPL calibration</span> (<a href="#splcal">4.4</a>).</p>
+<div class="box analogy"><span class="t">Think of it this way: marking a ruler</span>
+Even a ruler without markings can compare two lengths (that is enough for the shape of a transfer function or a spectrum). But to say "how many centimetres", you must line it up once with a real scale. Calibration writes the scale onto the ruler. Turning the preamp gain slides the whole scale, so after touching the gain you must mark it again (calibrate again).</div>
+
+<h2>2.3 Hearing-like measurement: weighting and time constants</h2>
+<h3>Frequency weighting (A, C, Z)</h3>
+<p>At the same pressure, the ear hears low and very high sounds as quieter. Sound level meters measure through a filter that imitates this.</p>
+<ul>
+  <li><b>A weighting</b>: like the ear at low to moderate levels; it discounts low sounds strongly. The usual choice for noise and level limits (dB(A), LA…).</li>
+  <li><b>C weighting</b>: like the ear at high levels; it keeps most of the bass. For the amount of low end at shows (too much sub) and for peaks.</li>
+  <li><b>Z weighting</b>: no discount (flat). The pressure as the mic receives it.</li>
+</ul>
+<div class="box analogy"><span class="t">Think of it this way: tinted glasses</span>
+A weighting is a pair of tinted glasses for the ear. The A glasses make the bass look faint; the Z glasses are clear. Always say which glasses a number was seen through (AudioProbe always shows it next to the unit).</div>
+<h3>Time constants (Fast, Slow) and Leq</h3>
+<ul>
+  <li><b>Fast</b> (125 ms): a quick needle. The usual choice. <b>LAF</b> means "A weighting, Fast".</li>
+  <li><b>Slow</b> (1 s): a slow needle with a calmer value.</li>
+  <li><b>Leq (equivalent level)</b>: the average energy over a time. The basic way to describe a changing sound with one number. <b>LAeq</b> is the A-weighted Leq.</li>
+  <li><b>Peak</b>: the highest instantaneous pressure. For the momentary strain on ears and equipment (LCpeak, for example).</li>
+</ul>
+<div class="box analogy"><span class="t">Think of it this way: driving a car</span>
+Fast and Slow are the speedometer needle, Leq is "the average speed over this hour", and the peak is "the top speed reached for a moment". A journey mixing traffic jams and motorway can still be compared with a single average speed.<br>But Leq does not average the dB numbers: it averages the <b>sound energy</b>, so loud moments count heavily. One minute at 100 dB and 59 minutes at 60 dB give an Leq of about 82 dB, not 61 dB.</div>
+
+<h2>2.4 Test signals</h2>
+<p>To measure, you play a sound with known properties (a test signal) through the loudspeaker and look at how it arrives. AudioProbe's <span class="ui">Signal generator</span> provides these.</p>
+<table>
+  <tr><th style="width:20%">Signal</th><th>Properties</th><th>Main use</th></tr>
+  <tr><td><b>Pink noise</b></td><td>A "shhh" sound with the same energy in every octave, so it looks flat on octave-based graphs</td><td>The standard for spectrum and transfer function. Sounds natural</td></tr>
+  <tr><td><b>White noise</b></td><td>A brighter "hiss" with the same energy at every frequency. On octave graphs it rises by +3 dB per octave</td><td>Testing equipment</td></tr>
+  <tr><td><b>Sine wave</b></td><td>A pure "beep" at a single frequency</td><td>Checking one frequency, calibration, loudspeaker rattles and resonances, feedback-prone frequencies</td></tr>
+  <tr><td><b>Sweep</b> (on the Impulse response tab)</td><td>A tone gliding smoothly from low to high</td><td>Measuring impulse responses. Robust against noise</td></tr>
+</table>
+<figure>
+<svg viewBox="0 0 900 230" width="900" role="img" aria-label="Spectrum of pink and white noise">
+  <rect x="60" y="20" width="800" height="160" fill="#161a22" rx="8"/>
+  <g stroke="#30354a"><line x1="60" y1="60" x2="860" y2="60"/><line x1="60" y1="100" x2="860" y2="100"/><line x1="60" y1="140" x2="860" y2="140"/></g>
+  <g fill="#2ed3bf">
+    <rect x="72" y="100" width="30" height="80"/><rect x="112" y="100" width="30" height="80"/><rect x="152" y="100" width="30" height="80"/><rect x="192" y="100" width="30" height="80"/><rect x="232" y="100" width="30" height="80"/><rect x="272" y="100" width="30" height="80"/><rect x="312" y="100" width="30" height="80"/><rect x="352" y="100" width="30" height="80"/><rect x="392" y="100" width="30" height="80"/>
+  </g>
+  <polyline points="470,168 510,160 550,152 590,144 630,136 670,128 710,120 750,112 790,104 830,96" fill="none" stroke="#ff6b8b" stroke-width="4"/>
+  <text x="235" y="45" text-anchor="middle" fill="#fff" font-size="15">Pink noise: flat</text>
+  <text x="650" y="45" text-anchor="middle" fill="#fff" font-size="15">White noise: rising</text>
+  <text x="460" y="210" text-anchor="middle" font-size="13" fill="#566074">Seen on an octave-based spectrum (horizontal: frequency, vertical: level)</text>
+</svg>
+<figcaption>Figure 2-3　Pink noise looks flat in octave bands, so any bump shows at a glance. With the FFT resolution (a line), pink noise instead falls 3 dB per octave and white noise looks flat.</figcaption>
+</figure>
+<div class="box warn"><span class="t">Protect ears and equipment</span>
+The signal generator always starts stopped and at a low output level. When it starts it fades in. Raising it to a high level asks for confirmation. Noise has higher peaks than a sine, so it goes up only to −10 dBFS (pink) or −2 dBFS (white), where its peaks still do not clip. Start with the amplifier attenuators and the console faders down and bring them up gradually.</div>
+
+<h2>2.5 FFT and resolution — splitting sound into its ingredients</h2>
+<p>What the microphone picks up is one wave in which many pitches are mixed. The calculation that splits it into frequencies is the <b>FFT (fast Fourier transform)</b>.</p>
+<div class="box analogy"><span class="t">Think of it this way: a prism</span>
+A prism splits white light into the colours of the rainbow. The FFT is a prism for sound: it sorts the mixture into "this much low, this much middle…" and draws it as a bar graph.</div>
+<p>How finely it splits (<span class="ui">Resolution</span>) is a trade-off.</p>
+<ul>
+  <li><b>Fine</b> (FFT, 1/24 octave…): narrow peaks and dips are visible, but more time must be collected, so it reacts more slowly and the line gets jagged.</li>
+  <li><b>Coarse</b> (1/3 octave, 1/1 octave): closer to how we hear, calm to read; narrow peaks are averaged away.</li>
+</ul>
+<div class="box analogy"><span class="t">Think of it this way: a fishing net</span>
+A fine net catches even small fish, but takes longer to pull in. A coarse net comes up quickly, but small fish escape. Choose the net for the job: 1/3 to 1/6 octave for system tuning, a fine resolution to ring out the system (find feedback frequencies).</div>
+
+<h2>2.6 Averaging — smoothing out the flicker</h2>
+<p>Noise and music change from moment to moment. Shown as they are, the graphs would jump around too much to read. <span class="ui">Averaging</span> combines several moments to calm them down.</p>
+<ul>
+  <li><b>Short (0.25 s)</b>: follows changes quickly; more flicker.</li>
+  <li><b>Medium (1 s)</b>: the usual choice.</li>
+  <li><b>Long (4 s)</b>: calm, but slow to react.</li>
+  <li><b>Until reset</b>: averages everything until you press <span class="ui">Restart average</span>. For careful, precise measurement.</li>
+</ul>
+<div class="box analogy"><span class="t">Think of it this way: a group photo</span>
+In one shot someone always blinks; stack many shots and the "usual face" appears. But anyone who moved becomes blurred. After moving to another measurement position or touching the EQ or delay, press <span class="ui">Restart average</span> to throw away the old photos.</div>
+
+<h2 id="dual">2.7 Measuring against a reference (dual-channel measurement)</h2>
+<p>For the transfer function, AudioProbe records not only the microphone but also <b>the very signal sent to the loudspeaker (the reference)</b>, and compares "what was sent" with "what arrived", frequency by frequency.</p>
+<figure>
+<svg viewBox="0 0 900 250" width="900" role="img" aria-label="Comparing the reference and the microphone">
+  <g font-size="15" text-anchor="middle">
+    <rect x="20" y="95" width="150" height="56" rx="12" fill="#efeafd" stroke="#7b61d6" stroke-width="2"/><text x="95" y="128">Test signal / music</text>
+    <rect x="280" y="20" width="170" height="56" rx="12" fill="#fff4dc" stroke="#c98200" stroke-width="2"/><text x="365" y="53">Console, DSP, amps</text>
+    <rect x="530" y="20" width="150" height="56" rx="12" fill="#fff4dc" stroke="#c98200" stroke-width="2"/><text x="605" y="53">Loudspeaker + venue</text>
+    <rect x="740" y="20" width="140" height="56" rx="12" fill="#e3f6f3" stroke="#12a594" stroke-width="2"/><text x="810" y="53">Measurement mic</text>
+    <rect x="530" y="170" width="350" height="56" rx="12" fill="#fde9ee" stroke="#e0466b" stroke-width="2"/><text x="705" y="203">Reference (the signal as sent)</text>
+  </g>
+  <g stroke="#566074" stroke-width="3" fill="none">
+    <path d="M170 123 H230 V48 H280"/><path d="M450 48 H530"/><path d="M680 48 H740"/><path d="M230 123 V198 H530"/>
+  </g>
+  <text x="810" y="110" text-anchor="middle" font-size="14" fill="#12a594">What arrived</text>
+  <text x="705" y="160" text-anchor="middle" font-size="14" fill="#e0466b">What was sent</text>
+  <text x="400" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2330">AudioProbe compares the two → "how the loudspeaker and room changed the sound"</text>
+</svg>
+<figcaption>Figure 2-4　Comparing what was sent (reference) with what arrived (mic) reveals what happened on the way.</figcaption>
+</figure>
+<div class="box analogy"><span class="t">Think of it this way: checking a game of telephone</span>
+Put the note given to the first player (the reference) next to what the last player said (the mic), and you see exactly where the message changed. Because you know the original note, <b>it does not matter what was passed along (pink noise or music)</b>: only the change on the way remains. That is why you can measure during the show or with walk-in music playing. Results only appear at frequencies the music actually contains (no deep bass in a song means low coherence there), and music needs longer averaging than pink noise.</div>
+
+<h2>2.8 The three graphs of the transfer function</h2>
+<h3>Magnitude (change in level)</h3>
+<p>For each frequency, how many dB louder (or quieter) the arriving sound is than the sent sound. Look at the <b>shape</b>. Flat means the loudspeaker and room do not colour the sound. A peak means too much in that range, a dip too little. The height of the whole line depends on mic position and input gain, so do not worry about it.</p>
+<h3>Phase (timing offset)</h3>
+<p>For each frequency, how far the arriving wave is shifted against the sent wave, as an angle (°). One cycle is 360°. The graph shows −180° to +180°; a line that leaves the top comes back at the bottom.</p>
+<ul>
+  <li><b>Flat</b>: all frequencies arrive together (ideal).</li>
+  <li><b>Steeply sloping with many wraps</b>: a delay is still left over. Setting the <span class="ui">Delay</span> brings it closer to flat.</li>
+  <li><b>Gently turning</b>: the normal behaviour of loudspeakers at their low and high ends and of crossovers. Where two loudspeakers overlap (mains and subs, for example), the closer their phases, the cleaner they sum (<b>phase alignment</b>).</li>
+</ul>
+<h3>Coherence (how reliable the result is)</h3>
+<p>From 0 to 100 %: the share of the arriving sound that can be explained by the sent sound. The higher it is, the more you can trust that frequency.</p>
+<ul>
+  <li><b>Above about 80 %</b>: reliable (above 90 %: very reliable).</li>
+  <li><b>50–80 %</b>: use with care (average longer).</li>
+  <li><b>Below 50 %</b>: do not judge from that frequency (the line is drawn faint there).</li>
+  <li><b>Why it drops</b>: background noise (air conditioning, voices, load-in work), much reverberation (late sound), too little signal-to-noise, or a wrong delay. Do not trust the magnitude and phase there.</li>
+</ul>
+<div class="box analogy"><span class="t">Think of it this way: a phone line</span>
+Coherence is how clean the phone line is. Something heard on a crackling line (low coherence) may be right, but you cannot be sure. If coherence also drops at a deep dip in the magnitude, the direct sound cancels there (a comb-filter dip, for example) and the mic hears mostly reverberation and noise. EQ will not fix it.</div>
+
+<h2>2.9 Delay — sound takes time</h2>
+<p>Sound travels through air at about <b>343 m per second</b> (at 20 °C), so <b>1 ms (a thousandth of a second) is about 34 cm</b>. A mic 10 m from a loudspeaker hears the sound about 29 ms late.</p>
+<div class="box analogy"><span class="t">Think of it this way: thunder</span>
+Count the seconds between lightning and thunder, multiply by 343, and you know how far away the storm is. The reference is the "lightning" (it travels down a cable instantly); the mic is the "thunder". The difference is the delay.</div>
+<p>The measured delay also includes the processing latency of digital consoles, DSPs and the audio interface. Subtract it before converting to a distance.</p>
+<p>The transfer function delays the reference by this amount to line it up with the arriving sound before comparing. With <span class="ui">Auto</span> on, AudioProbe measures the delay and follows it. Comparing without alignment makes the phase spin and lowers the coherence.</p>
+<p>The delay value is also how you time a main loudspeaker and a delay loudspeaker (a helper loudspeaker further back in the audience) to each other: <b>time alignment</b> (<a href="#recipe-delay">13.2</a>).</p>
+
+<h2>2.10 Comb filtering</h2>
+<p>When the same sound arrives twice with a small time gap, the two waves reinforce at some frequencies and cancel at others. The magnitude shows <b>regular dips like the teeth of a comb</b>.</p>
+<figure>
+<svg viewBox="0 0 900 220" width="900" role="img" aria-label="Comb filter">
+  <rect x="60" y="20" width="800" height="150" fill="#161a22" rx="8"/>
+  <line x1="60" y1="70" x2="860" y2="70" stroke="#30354a"/>
+  <path d="M60 70 Q 120 60 160 150 Q 200 60 260 66 Q 320 60 360 150 Q 400 60 460 66 Q 520 60 560 150 Q 600 60 660 66 Q 720 60 760 150 Q 800 60 860 66" fill="none" stroke="#2ed3bf" stroke-width="4"/>
+  <text x="460" y="200" text-anchor="middle" font-size="14" fill="#566074">With a 1 ms gap the dips fall at 500 Hz, 1.5 kHz, 2.5 kHz… every 1 kHz (shown on a linear scale)</text>
+</svg>
+<figcaption>Figure 2-5　Comb filtering, caused by reflections from the floor or walls, or by two loudspeakers at different distances.</figcaption>
+</figure>
+<p>The causes are reflections near the mic (floor, desk, wall) or the offset between two loudspeakers. A typical sign: moving the mic slightly moves the dips a lot. EQ cannot fill these dips (the waves cancel, so boosting only strains the loudspeaker). Fix the cause instead: distance, reflections or delay.</p>
+
+<h2>2.11 Impulse response and room acoustics</h2>
+<p>An <b>impulse response</b> records what reaches the mic, and in what order, when a single short "clap" sounds in a space: first the direct sound, a little later the reflections from floor, walls and ceiling, then reverberation, countless reflections overlapping and slowly dying away.</p>
+<div class="box analogy"><span class="t">Think of it this way: a fingerprint of the space</span>
+The same handclap sounds completely different in a bathroom, a classroom, a gym and a concert hall. The impulse response is that space's own fingerprint, and from it we can calculate how long it reverberates and how easily words are understood.</div>
+<figure>
+<svg viewBox="0 0 900 260" width="900" role="img" aria-label="Impulse response and decay curve">
+  <rect x="60" y="20" width="800" height="190" fill="#161a22" rx="8"/>
+  <line x1="100" y1="40" x2="100" y2="190" stroke="#2ed3bf" stroke-width="3"/>
+  <line x1="130" y1="90" x2="130" y2="190" stroke="#2ed3bf" stroke-width="2"/>
+  <line x1="165" y1="110" x2="165" y2="190" stroke="#2ed3bf" stroke-width="2"/>
+  <path d="M175 190 L180 140 L185 190 L190 150 L195 190 L200 145 L206 190 L212 158 L218 190 L224 155 L232 190 L240 165 L250 190 L262 170 L275 190 L290 175 L305 190 L325 180 L345 190 L370 184 L400 190" fill="none" stroke="#2ed3bf" stroke-width="1.5"/>
+  <path d="M100 50 L820 180" stroke="#ffd166" stroke-width="3" stroke-dasharray="8 6"/>
+  <g font-size="13" fill="#fff">
+    <text x="104" y="36">Direct sound</text><text x="134" y="84">Early reflections</text><text x="300" y="150">Reverberation</text>
+    <text x="560" y="120" fill="#ffd166">Decay curve (time to fall 60 dB = reverberation time)</text>
+  </g>
+  <text x="460" y="240" text-anchor="middle" font-size="13" fill="#566074">Horizontal: time　Vertical: level</text>
+</svg>
+<figcaption>Figure 2-6　Impulse response (green) and the decay curve calculated from it (yellow).</figcaption>
+</figure>
+<table>
+  <tr><th style="width:18%">Value</th><th>Meaning</th><th>Guide</th></tr>
+  <tr><td><b>T20, T30</b></td><td>Reverberation time (RT60): the time for the sound to fall by 60 dB, in seconds. In practice calculated from the slope between −5 and −25 dB (T20) or −5 and −35 dB (T30)</td><td>Meeting room 0.5–0.8 s, multi-purpose hall 1.2–1.8 s, concert hall about 1.8–2.2 s (values around 500 Hz–1 kHz)</td></tr>
+  <tr><td><b>EDT</b></td><td>Reverberation time from the first 10 dB of the decay. Close to how long the reverberation feels</td><td>If very different from T30, the beginning and end of the decay behave differently</td></tr>
+  <tr><td><b>C50</b></td><td>Energy of the first 50 ms against the energy after it (dB). Clarity for speech</td><td>Higher is clearer (above 0 dB is good)</td></tr>
+  <tr><td><b>C80</b></td><td>The same with 80 ms. Clarity for music</td><td>About −2 to +4 dB in concert halls (higher in small rooms)</td></tr>
+  <tr><td><b>D50</b></td><td>Share of the energy in the first 50 ms (%)</td><td>Above 50 % is clear</td></tr>
+  <tr><td><b>STI</b></td><td>How well speech is transmitted (0 to 1), calculated from the reverberation (background noise not included)</td><td>0.6 or more is good; below 0.45 is hard to understand</td></tr>
+  <tr><td><b>Dynamic range</b></td><td>The difference between the peak of the impulse response and the background noise</td><td>45 dB or more for T30, 35 dB or more for T20. Check it <b>in each band</b> you read (the low bands usually fall short first)</td></tr>
+</table>
+
+<h2>2.12 Measurement microphones and the two calibrations</h2>
+<p>Measure with an <b>omnidirectional measurement microphone</b>, which picks up sound equally from all directions. Vocal microphones are voiced to sound pleasant and are not suited to measuring.</p>
+<p>Even measurement mics have small deviations. AudioProbe corrects two things.</p>
+<ol>
+  <li><b>Frequency response correction</b> (<span class="ui">Measurement mic settings</span>): load the calibration file the maker provides for that individual mic, and its deviation is subtracted from the display.</li>
+  <li><b>Level calibration</b> (<span class="ui">SPL calibration</span>): sets what dB SPL corresponds to 0 dBFS (<a href="#basics">2.2</a>).</li>
+</ol>
+<div class="box analogy"><span class="t">Think of it this way: bathroom scales</span>
+The frequency response correction fixes the warped markings of the scale; the level calibration puts a known 10 kg weight on it and adjusts it to read 10 kg (the 94 dB calibrator is that weight). You need both to read your weight correctly.</div>
+
+<!-- ============================================================ 3 -->
+<h1 id="prepare"><span class="no">3</span>Preparation: equipment and connections</h1>
+
+<h2>3.1 What you need</h2>
+<table>
+  <tr><th style="width:26%">Item</th><th>Notes</th></tr>
+  <tr><td>Computer</td><td>Windows 11 (64-bit) or Linux. Display scaling of 100 to 150 % is supported.</td></tr>
+  <tr><td>Audio interface</td><td>At least one mic preamp input (with +48 V phantom power) and one output. For dual-channel measurement, <b>2 in / 2 out</b> or more.</td></tr>
+  <tr><td>Measurement mic</td><td>An omnidirectional measurement microphone. With the maker's calibration file it is even more accurate.</td></tr>
+  <tr><td>Cables</td><td>One mic cable (mic → interface), a cable to the sound system, and <b>one short patch cable for the reference</b> (interface output looped back to an input).</td></tr>
+  <tr><td>Mic stand</td><td>Hold the mic at ear height (about 1.2 m for a seated audience, 1.6 m standing). Holding it by hand adds reflections from your body.</td></tr>
+  <tr><td>Sound calibrator (optional)</td><td>A device that fits over the mic and produces a fixed level such as 94 dB SPL. Gives the most accurate level calibration.</td></tr>
+</table>
+
+<h2 id="connect">3.2 Connections</h2>
+<figure><img src="images/wizard4_en.png" alt="Connection diagram" class="small"><figcaption>Figure 3-1　The connection diagram in the setup wizard. It follows the inputs and outputs you choose.</figcaption></figure>
+<ol class="steps">
+  <li>Connect the <b>measurement mic</b> to input 1 of the interface with a mic cable. Turn <b>+48 V (phantom power) on</b> for that input and set it to <b>mic</b>.</li>
+  <li>Send OUT 1 of the interface to a <b>line input of the console</b> (or the DSP or amplifier). Start with the fader and amplifier attenuators <b>down</b>.</li>
+  <li><b>Loop OUT 2 back to IN 2 with a short patch cable</b>. This is the reference. Do <b>not</b> turn on +48 V for input 2; set it to <b>line</b> if there is a switch.</li>
+</ol>
+<div class="box tip"><span class="t">Where to take the reference</span>
+To include the console EQ and the loudspeaker processor (DSP) in the measurement, take the reference before the console. To measure only the loudspeaker and the venue, take it just before the loudspeaker (for example at the DSP output). A matrix or aux send of the console can return the reference too. <b>Everything from the reference point to the mic</b> is what the transfer function measures.</div>
+<div class="box note"><span class="t">Without a reference</span>
+With only one input you can still use <span class="ui">Spectrum</span>, <span class="ui">Sound level</span> and the sweep <span class="ui">Impulse response</span>. The transfer function needs a reference.</div>
+
+<!-- ============================================================ 4 -->
+<h1 id="settings"><span class="no">4</span>Setup and settings</h1>
+
+<h2>4.1 Setup wizard</h2>
+<p>The first time AudioProbe starts, the <span class="ui">Setup wizard</span> opens. In seven steps it guides you from connecting the equipment to checking the signals and the mic calibration. Open it again at any time with "<span class="ui">Settings</span> → <span class="ui">Setup wizard…</span>".</p>
+<p>The wizard is a <b>guide</b>. The same settings can be made directly in the <span class="ui">I/O setup</span>. Only if you tick "Use these connections in the I/O setup" in the last step are the chosen inputs and outputs saved.</p>
+<div class="two">
+<figure><img src="images/wizard2_en.png" alt="What you need"><figcaption>Step 2: what you need</figcaption></figure>
+<figure><img src="images/wizard3_en.png" alt="Audio interface"><figcaption>Step 3: choose the audio interface</figcaption></figure>
+</div>
+<div class="two">
+<figure><img src="images/wizard5_en.png" alt="Check the signals"><figcaption>Step 5: check the signals</figcaption></figure>
+<figure><img src="images/wizard6_en.png" alt="Mic calibration"><figcaption>Step 6: mic calibration</figcaption></figure>
+</div>
+<table>
+  <tr><th style="width:24%">Step</th><th>What you do</th></tr>
+  <tr><td>1. Language</td><td>Choose the language of the screens (English or Japanese).</td></tr>
+  <tr><td>2. What you need</td><td>Check the equipment.</td></tr>
+  <tr><td>3. Audio interface</td><td>Choose the input and output devices.</td></tr>
+  <tr><td>4. Connecting the cables</td><td>Choose the inputs for the measurement mic and the reference, the output to the mixer and the output for the reference. The diagram and steps follow your choice.</td></tr>
+  <tr><td>5. Check the signals</td><td>Set the input gain while watching the mic meter (<a href="#gain">4.5</a>). <span class="ui">▶ Test the reference cable</span> plays quiet pink noise on the reference output only (not into the sound system) so you can see the reference meter move.</td></tr>
+  <tr><td>6. Mic calibration</td><td>Choose or add the mic profile (calibration file). You can then open the SPL calibration.</td></tr>
+  <tr><td>7. Next steps</td><td>Read how to make the first measurement and choose whether to keep the settings.</td></tr>
+</table>
+
+<h2 id="io">4.2 I/O setup</h2>
+<p>Open it with "<span class="ui">Settings</span> → <span class="ui">I/O setup…</span>" or the button at the top. Here you decide which audio interface to use and what each input is for.</p>
+<figure><img src="images/iosetup_en.png" alt="I/O setup" class="small"><figcaption>Figure 4-1　I/O setup (device names are examples)</figcaption></figure>
+<table>
+  <tr><th style="width:24%">Item</th><th>Notes</th></tr>
+  <tr><td>Audio system</td><td>How AudioProbe exchanges signals with the interface. Normally keep the first entry.<br>• <b>Manufacturer's driver (lowest latency)</b>: the driver from the interface's maker. The most direct; recommended.<br>• <b>Windows audio, exclusive</b>: bypasses Windows volume and sound enhancements; AudioProbe has the device to itself.<br>• <b>Windows audio, shared</b>: goes through the Windows mixer, which may change the level or sample rate. Use it only when the others do not work.</td></tr>
+  <tr><td>Input device, output device</td><td>The audio interface. With a manufacturer's driver, choose the same one for input and output.</td></tr>
+  <tr><td>Sample rate</td><td>How many times per second the sound is turned into numbers. Usually 48 kHz.</td></tr>
+  <tr><td>Buffer size</td><td>How much sound is passed at once. Smaller reacts faster but loads the computer more. If the sound drops out, make it larger. With a manufacturer's driver, change it in <span class="ui">Driver settings…</span>.</td></tr>
+  <tr><td>Inputs: name, role, mic</td><td>For each input: a name (may be empty), the role (<b>Measurement mic</b>, <b>Reference</b>, <b>Not used</b>) and the mic on it. Any number of measurement mics can be used.</td></tr>
+  <tr><td>Outputs: name</td><td>Shown when choosing where the signal generator plays.</td></tr>
+</table>
+<div class="box note"><span class="t">Not while measuring</span>
+While measuring, the I/O setup is read-only. Press <span class="ui">■ Stop</span> first to make changes.</div>
+
+<h2 id="mic">4.3 Measurement mic settings</h2>
+<p>"<span class="ui">Settings</span> → <span class="ui">Measurement mic settings…</span>" registers your microphones. Each input can then be given its mic in the I/O setup.</p>
+<figure><img src="images/micdialog_en.png" alt="Measurement mic settings"><figcaption>Figure 4-2　Measurement mic settings (a demo mic)</figcaption></figure>
+<ol class="steps">
+  <li>Press <span class="ui">＋ New microphone</span> and enter the maker, model, name and serial number.</li>
+  <li>With <span class="ui">Read calibration file…</span>, load the calibration file <b>for that individual mic</b> (a table of frequency and dB) from the maker's web page. It appears in the frequency response graph.</li>
+  <li>Without a calibration file, enter the data sheet values (frequency range, tolerance, high-frequency rise) and use <span class="ui">Make the response from these specifications</span>, or trace a picture of the data sheet graph with <span class="ui">Trace the data sheet graph / edit…</span> (a guide-level correction).</li>
+  <li>Press <span class="ui">Save</span>. With <span class="ui">Suggest calibrating again</span> set, the input card reminds you when the calibration gets old.</li>
+</ol>
+<div class="box tip"><span class="t">Comparison and relative calibration</span>
+"<span class="ui">Settings</span> → <span class="ui">Comparison and relative calibration…</span>" measures the same sound with a calibrated mic and another mic to work out the response of the second one. Use it to match several mics.</div>
+
+<h2 id="splcal">4.4 SPL calibration</h2>
+<p>"<span class="ui">Settings</span> → <span class="ui">SPL calibration…</span>" sets what dB SPL 0 dBFS corresponds to. There are three methods.</p>
+<figure><img src="images/splcal_en.png" alt="SPL calibration" class="small"><figcaption>Figure 4-3　Calibrating with a sound calibrator (94 dB reads −21 dBFS)</figcaption></figure>
+<table>
+  <tr><th style="width:20%">Method</th><th>How</th><th style="width:18%">Accuracy</th></tr>
+  <tr><td><b>Sound calibrator</b></td><td>Fit the calibrator on the mic and switch it on. When the reading is steady, choose the calibrator's level (for example 94.0 dB SPL) and press <span class="ui">Calibrate to this level</span>.</td><td>Most accurate</td></tr>
+  <tr><td><b>From the sensitivity</b></td><td>Enter the mic sensitivity (mV/Pa), the dBu value of the interface's 0 dBFS and the input gain.</td><td>Depends on the gain knob's markings</td></tr>
+  <tr><td><b>Sound level meter</b></td><td>Put a sound level meter right next to the mic, play pink noise and match its reading.</td><td>As good as the meter</td></tr>
+</table>
+<div class="box warn"><span class="t">After calibrating, leave the gain alone</span>
+The calibration is valid for the gain at that moment. Turning the gain knob or switching phantom power changes it: calibrate again. AudioProbe reminds you to recalibrate when the background noise level changes a lot.</div>
+
+<h2 id="gain">4.5 Setting the preamp gain (gain staging)</h2>
+<p>The preamp (head amp) raises the mic's tiny signal to a workable level; its knob is the gain. On an audio interface it is the input knob.</p>
+<ul>
+  <li>With the measurement sound playing, set it so the input meter sits in the <b>slightly brighter band (−20 to −6 dBFS)</b>, leaving at least 6 dB of headroom.</li>
+  <li>The <b>white line</b> on the meter is the recent peak; the <b>dot at the right end</b> lights red when the input clips (reaches 0 dBFS).</li>
+  <li>Too low and the signal is lost in noise; too high and it clips and the result is ruined.</li>
+</ul>
+<div class="box analogy"><span class="t">Think of it this way: pouring water into a glass</span>
+Whatever overflows the glass (0 dBFS) is gone for good (clipping). Too little and the dirt at the bottom (noise) shows. Aim for about half full or less (−20 to −6 dBFS for normal levels). The room kept free so that even the loudest moment does not overflow is the headroom.</div>
+<p>AudioProbe warns at the bottom of the screen when the gain is not right: close to clipping (peak above −3 dBFS), too quiet while the generator plays, or buried in background noise (less than 20 dB between generator on and off).</p>
+
+<!-- ============================================================ 5 -->
+<h1 id="screen"><span class="no">5</span>The screen and common operations</h1>
+<figure><img src="images/overview_en.png" alt="Main window"><figcaption>Figure 5-1　The main window (showing the spectrum)</figcaption></figure>
+
+<h2>5.1 The four areas</h2>
+<figure><img src="images/header_en.png" alt="Top of the window"><figcaption>Figure 5-2　Top of the window: signal generator and Measure</figcaption></figure>
+<ul class="callouts">
+  <li><b class="n">1</b><b>Header</b>: from the left, the signal generator's <span class="ui">▶ Generate</span>, the signal type, the output level (slider) and the output. On the right: full screen, pause (the <b>❚❚</b> button) and <span class="ui">▶ Measure</span> / <span class="ui">■ Stop</span>.</li>
+  <li><b class="n">2</b><b>Left (input cards)</b>: one card per input with its name, role, mic, calibration and a level meter, in the same colour as its graph line. <span class="ui">Show</span> shows or hides it in the graphs; click the colour dot to choose a colour. With the transfer function, the <span class="ui">Traces</span> list appears below.</li>
+  <li><b class="n">3</b><b>Centre (measurement)</b>: tabs choose the measurement, with a row of settings and the graphs below.</li>
+  <li><b class="n">4</b><b>Bottom (messages)</b>: the audio interface and sample rate, warnings when something is wrong, and buttons to fix them.</li>
+</ul>
+<div class="two">
+<figure><img src="images/inputs_en.png" alt="Input cards" class="small"><figcaption>Figure 5-3　Input cards</figcaption></figure>
+<figure><img src="images/help_en.png" alt="? help"><figcaption>Figure 5-4　The explanation behind a "?"</figcaption></figure>
+</div>
+
+<h2>5.2 Starting and stopping</h2>
+<ol class="steps">
+  <li>Press <span class="ui">▶ Measure</span> to start reading the interface inputs. The button becomes <span class="ui">■ Stop</span>.</li>
+  <li>To play a test signal, choose the signal (pink noise etc.) and the output in the header, keep the output level low and press <span class="ui">▶ Generate</span>. It fades in.</li>
+  <li>Pause (the <b>❚❚</b> button) freezes <b>only the display</b>, to read the graphs at leisure. Measuring, Leq and logging continue in the background.</li>
+</ol>
+
+<h2 id="zoom">5.3 Zooming, moving, separate windows</h2>
+<table>
+  <tr><th style="width:34%">Action</th><th>Effect</th></tr>
+  <tr><td>Wheel over a graph</td><td>Zoom the horizontal axis (frequency or time)</td></tr>
+  <tr><td>Shift + wheel</td><td>Zoom the vertical axis</td></tr>
+  <tr><td>Wheel over the numbers of an axis</td><td>Zoom only that axis</td></tr>
+  <tr><td>Drag a rectangle with the left button</td><td>Zoom into that area</td></tr>
+  <tr><td>Drag with the right button</td><td>Move a zoomed graph</td></tr>
+  <tr><td>Double-click</td><td>Back to the whole range</td></tr>
+  <tr><td>Magnifier buttons (+ −) next to the title</td><td>Zoom for touch screens. Those with a horizontal arrow zoom the horizontal axis, those with a vertical arrow the vertical axis; the magnifier in four corners shows the whole range again</td></tr>
+  <tr><td>Window button at the end of the title row</td><td>Shows that graph large in a separate window (also on another screen). Close the window, or press <span class="ui">Put it back here</span>, to return it</td></tr>
+</table>
+<p>Point at a graph with the mouse to read the values at that frequency. On the transfer function, the frequency, magnitude, phase and coherence under the mouse are shown large in the readout.</p>
+
+<h2>5.4 Full screen, language, display size</h2>
+<ul>
+  <li><b>Full screen</b>: the header button or F11. Esc or F11 to return.</li>
+  <li><b>Language</b>: "<span class="ui">Settings</span> → <span class="ui">Language</span>" switches between English and Japanese.</li>
+  <li><b>Display scaling</b>: works at Windows scaling of 125 % and 150 %. When space is short, button rows wrap and tall pages scroll.</li>
+</ul>
+
+<!-- ============================================================ 6 -->
+<h1 id="rta"><span class="no">6</span>Spectrum (RTA)</h1>
+<p>Shows the sound playing now, split into frequencies. It works with any sound reaching the mic, music, speech or noise, not only test signals.</p>
+<figure><img src="images/spectrum_en.png" alt="Spectrum"><figcaption>Figure 6-1　Spectrum (top: 1/3-octave levels, bottom: spectrogram)</figcaption></figure>
+
+<h2>6.1 Reading the graph</h2>
+<ul>
+  <li><b>Horizontal axis</b>: frequency (20 Hz to 20 kHz), low on the left, high on the right.</li>
+  <li><b>Vertical axis</b>: level, in dB SPL for a calibrated mic, otherwise dBFS. A chosen weighting is shown next to the unit.</li>
+  <li><b>Bars</b> (octave resolutions) or a <b>line</b> (FFT): how much sound is in each band. The short mark above a bar is the recent maximum (peak hold).</li>
+  <li>Several inputs are overlaid in their own colours. Show the <span class="ui">Mic average</span> card to add the average of all measurement mics in white.</li>
+</ul>
+<div class="box analogy"><span class="t">Think of it this way: a graphic equaliser in reverse</span>
+A graphic equaliser uses a slider per band to <i>shape</i> sound. The spectrum <i>reads</i> where those sliders effectively are right now. If pink noise shows uneven bars, the loudspeaker and room are acting like an uneven equaliser.</div>
+
+<h3>Common shapes</h3>
+<table>
+  <tr><th style="width:30%">Shape</th><th>What it may mean</th></tr>
+  <tr><td>Nearly flat with pink noise</td><td>Loudspeaker and room add little colour.</td></tr>
+  <tr><td>Only the bass strongly raised</td><td>Room modes (low-frequency resonances that make the room boomy), a loudspeaker near a wall or corner, too much sub.</td></tr>
+  <tr><td>Highs gently falling</td><td>Natural far from the loudspeaker (air absorbs highs). A sudden fall points to aiming (splay and tilt) or a failed high-frequency driver.</td></tr>
+  <tr><td>One sharp, narrow peak</td><td>A frequency about to feed back, machine noise (fan, transformer), or mains hum (50/60 Hz and harmonics).</td></tr>
+  <tr><td>Regular row of dips</td><td>Comb filtering (<a href="#basics">2.10</a>): reflections near the mic or loudspeaker offsets.</td></tr>
+</table>
+
+<h2>6.2 Settings</h2>
+<table>
+  <tr><th style="width:24%">Setting</th><th>Notes</th></tr>
+  <tr><td>Resolution</td><td>FFT (finest) or 1/48 to 1/1 octave. 1/3 to 1/6 for loudspeaker tuning; FFT or 1/24 to find narrow peaks. FFT lines are scaled so that a single tone (sine) reads its true level, so read the level of noise in 1/1 or 1/3 octave bands. Bands narrower than the FFT can resolve (1/24 or 1/48 in the bass, for example) are drawn faint and dashed; there the values read low.</td></tr>
+  <tr><td>Averaging</td><td>None, Short (0.25 s), Medium (1 s), Long (4 s), last N frames, Until reset (<a href="#basics">2.6</a>). Not the same as Fast and Slow on a sound level meter.</td></tr>
+  <tr><td>Spectrogram</td><td>Shows the change over time as a coloured band below (next section).</td></tr>
+  <tr><td>Compare with reference</td><td>Shows the spectrum of the reference input above, to compare with the mic.</td></tr>
+  <tr><td>Details</td><td>FFT size, window (usually Hann), frequency weighting (Z, A, C), vertical range, the input for the spectrogram.</td></tr>
+</table>
+
+<h2>6.3 Spectrogram</h2>
+<p>Frequency across, time downwards (the bottom line is "now"), colour for level. Brighter is louder.</p>
+<div class="box analogy"><span class="t">Think of it this way: a musical score</span>
+The spectrogram is a score that the sound writes by itself. A bright line that stays in one place is a sound that keeps going (feedback, machine hum). A band that spreads across for a moment is a short sound like a door slam or a clap.</div>
+
+<!-- ============================================================ 7 -->
+<h1 id="transfer"><span class="no">7</span>Transfer function</h1>
+<p>Compares the reference (what was sent) with the mic (what arrived) and shows how the loudspeaker and room changed the sound (<a href="#dual">2.7</a>). For system tuning, this is the central screen.</p>
+<figure><img src="images/transfer_en.png" alt="Transfer function"><figcaption>Figure 7-1　Transfer function: readout, magnitude (dotted: coherence), phase and coherence</figcaption></figure>
+
+<h2>7.1 Getting ready</h2>
+<ol class="steps">
+  <li>In the I/O setup, set the inputs for the measurement mic and the reference.</li>
+  <li>Press <span class="ui">▶ Measure</span> and play pink noise from the signal generator (music works too).</li>
+  <li>With <span class="ui">Delay</span> set to <span class="ui">Auto</span>, the delay is found within seconds and the graphs appear.</li>
+</ol>
+
+<h2>7.2 Reading the screen</h2>
+<h3>Readout</h3>
+<p>For each mic: the mic level, the reference level and the delay. With the mouse over a graph, the magnitude, phase and coherence at that frequency are shown large.</p>
+<h3>Magnitude</h3>
+<p>Read the <b>shape</b> against the 0 dB line; ignore the overall height.</p>
+<ul>
+  <li><b>Broad hills and valleys (an octave or wider)</b>: audible tonal differences. These are what EQ fixes.</li>
+  <li><b>Narrow, deep dips</b>: often cancellation by reflections. If moving the mic by about 30 cm changes them, they are not for EQ.</li>
+  <li><b>Roll-off at the low and high ends</b>: the range the loudspeaker can play. Do not boost it.</li>
+</ul>
+<h3>Coherence</h3>
+<p>Shown dotted on the magnitude graph (right-hand scale, 0–100 %) or in its own graph below. Results where coherence is low are not reliable (<a href="#basics">2.8</a>).</p>
+<h3>Phase</h3>
+<p>With the delay right it is nearly flat. A steep slope with wraps means the delay is off. Where two loudspeakers overlap, adjust delay or polarity until their phase lines lie together (around the crossover).</p>
+
+<h2>7.3 Settings</h2>
+<table>
+  <tr><th style="width:24%">Setting</th><th>Notes</th></tr>
+  <tr><td>Smoothing</td><td>How much the line is smoothed: none, 1/48 to 1/1 octave. 1/6 to 1/3 for tonal balance as heard; 1/24 or none to look for detail. The magnitude is the mean power within the width and the coherence the mean of each frequency's value, so changing the smoothing does not lower the coherence.</td></tr>
+  <tr><td>Averaging</td><td>As for the spectrum. Press <span class="ui">Restart average</span> after moving the mic.</td></tr>
+  <tr><td>Delay</td><td><span class="ui">Auto</span>: AudioProbe measures the delay and follows changes. With it off, the delay is measured only when you press <span class="ui">Find delay</span>, then held (for example to compare loudspeaker distances).</td></tr>
+  <tr><td>Details</td><td>FFT size, magnitude range (±10 to ±40 dB), which graphs to show (phase, coherence, impulse response, RTA), coherence on the magnitude graph.</td></tr>
+</table>
+<figure><img src="images/transfer_rta_en.png" alt="Transfer function with RTA"><figcaption>Figure 7-2　An RTA (spectrum) below the transfer function: the tonal change and the actual amount of sound on one screen.</figcaption></figure>
+
+<h2>7.4 Traces (keeping results to compare)</h2>
+<p>In the <span class="ui">Traces</span> list on the left you keep results and overlay them on later measurements.</p>
+<ul>
+  <li><span class="ui">＋ Capture</span>: keeps the current result as a trace, drawn as a thin, light line.</li>
+  <li><span class="ui">Import…</span>: loads saved traces or results from other measurements (a table of frequency and dB).</li>
+  <li><span class="ui">Average / difference…</span>: makes the average of several traces (several seats) or the difference of two (before and after).</li>
+</ul>
+<div class="box tip"><span class="t">Average several seats</span>
+Tuning at one spot fits that seat only. Capture at 3 to 5 measurement positions (front, middle, back, left, right), make the average and tune to that: the whole coverage area will match better.</div>
+
+<!-- ============================================================ 8 -->
+<h1 id="spl"><span class="no">8</span>Sound level</h1>
+<p>Measures loudness the way a sound level meter does: to watch the level during the show, to log noise and to check the venue's or the city's level limits.</p>
+<figure><img src="images/spl_en.png" alt="Sound level"><figcaption>Figure 8-1　Sound level: meters at the top, long trend and level over time below, statistics at the bottom</figcaption></figure>
+
+<h2>8.1 Meters</h2>
+<p>Large numeric meters. For each you choose the input, the weighting and the reading (Fast, Slow, Leq, maximum, minimum, peak).</p>
+<ul>
+  <li><span class="ui">＋ Add a meter</span> adds one. Right-click a meter to change, move or remove it.</li>
+  <li>Open <span class="ui">▾ Details</span> for more values per meter (maximum etc.). Close it to put the meters on one row and give the graphs more room.</li>
+  <li><span class="ui">Reset</span> restarts Leq, maximum and statistics.</li>
+  <li>"<span class="ui">View</span> → <span class="ui">SPL meters in a separate window</span>" shows just the meters, large, on another screen (for example a screen next to the FOH console).</li>
+</ul>
+<table>
+  <tr><th style="width:22%">Shown as</th><th>Meaning</th></tr>
+  <tr><td>LAF</td><td>A weighting, Fast: the level now.</td></tr>
+  <tr><td>LAeq</td><td>A-weighted equivalent level (since the start, or over a chosen time).</td></tr>
+  <tr><td>LAeq,1 min</td><td>LAeq of the last minute. Handy to watch during a show.</td></tr>
+  <tr><td>LAFmax</td><td>Maximum A-weighted Fast level.</td></tr>
+  <tr><td>LCpeak</td><td>C-weighted peak (highest instantaneous pressure).</td></tr>
+</table>
+
+<h2>8.2 Graphs and statistics</h2>
+<ul>
+  <li><span class="ui">Level over time</span>: fine detail over the last few minutes (<span class="ui">Time shown</span>).</li>
+  <li><span class="ui">Long trend</span>: Leq every 10 s over 1 to 24 hours. The shape of the whole event.</li>
+  <li><span class="ui">Octave bands</span>: level per octave, showing which range is loud.</li>
+  <li><b>Statistics</b>: Leq, maximum and <b>L10, L50, L90</b>. L10 is "exceeded 10 % of the time", a guide to the loud moments; L90 is "exceeded 90 % of the time", a guide to the quiet background.</li>
+</ul>
+<figure><img src="images/spl_bands_en.png" alt="Octave bands" class="small"><figcaption>Figure 8-2　Octave bands</figcaption></figure>
+<div class="box analogy"><span class="t">Think of it this way: L10, L50, L90</span>
+Think of the temperature over a day: L10 is "the temperature in the hot hours", L50 "the middle temperature (warmer than this half of the day)", L90 "the temperature in the cool hours". The maximum alone does not tell you whether the whole day was hot or just one moment.</div>
+
+<h2>8.3 Logging</h2>
+<ol class="steps">
+  <li>Choose <span class="ui">Log every</span> (1 s to 15 min) and press <span class="ui">● Record</span>.</li>
+  <li>Measuring continues, and the log is written to file every minute (if the computer stops, what was logged so far is kept).</li>
+  <li><span class="ui">Logs…</span> opens saved logs: graphs and statistics over time, export to CSV or a PDF report.</li>
+</ol>
+<div class="box warn"><span class="t">"Overload" shown</span>
+If the input clips while measuring, the meter shows <span class="ui">Overload</span> and the values for that time are wrong. Turn the input gain down and redo the SPL calibration.</div>
+
+<!-- ============================================================ 9 -->
+<h1 id="impulse"><span class="no">9</span>Impulse response (room acoustics)</h1>
+<p>Plays a sweep (or noise) through the loudspeaker and measures the room's impulse response, giving reverberation time and clarity as numbers (<a href="#basics">2.11</a>). With several measurement mics, they are measured at the same time and can be compared.</p>
+<figure><img src="images/impulse_en.png" alt="Impulse response"><figcaption>Figure 9-1　Impulse response: decay curves of two mics and their values</figcaption></figure>
+
+<h2>9.1 Measuring</h2>
+<ol class="steps">
+  <li>Press <span class="ui">▶ Measure</span>. The output is the same as the signal generator's in the header.</li>
+  <li><span class="ui">Signal</span>: usually <b>Sweep</b> (robust against noise). <span class="ui">Length</span>: longer is more robust (5 to 10 s in large spaces).</li>
+  <li><span class="ui">Decay time</span>: how long to keep recording after the sweep for the reverberation to die away. Make it longer than the reverberation time.</li>
+  <li>Press <span class="ui">● Measure with a sweep</span>. <b>Keep quiet while measuring</b>: voices and noises end up in the result.</li>
+  <li>The result appears. Measuring 2 or 3 times at the same place and checking the values agree gives confidence.</li>
+</ol>
+<div class="box tip"><span class="t">Output level</span>
+Make the sweep 40 to 50 dB or more above the background noise. With a <b>dynamic range</b> of 45 dB or more in the bands you read, T30 is reliable; 35 dB or more for T20.</div>
+
+<h2>9.2 Reading the results</h2>
+<table>
+  <tr><th style="width:22%">View</th><th>Notes</th></tr>
+  <tr><td>Decay</td><td>The decay curve. The straighter it falls, the more even the reverberation. A quick drop at the start means strong direct sound and early reflections (clear).</td></tr>
+  <tr><td>Waveform</td><td>The impulse response itself, showing when the direct sound and reflections arrive. The time from the direct sound to a reflection × 34 cm/ms is how much <b>further</b> the reflection travelled. Only when the mic stands right next to the loudspeaker is the surface about half that distance away.</td></tr>
+  <tr><td>Waterfall</td><td>How each frequency dies away over time: one line per moment on the same axes, in colours by time (the bright line is the start; the colour scale at the top right gives the time). Shows, for example, bass that lingers (room resonance).</td></tr>
+  <tr><td>Bands</td><td>Octaves, 1/3 octaves or your own bands, with a table of values per band.</td></tr>
+  <tr><td>Result</td><td>One mic at a time or <span class="ui">All mics (overlaid)</span>, to see the difference between seats.</td></tr>
+  <tr><td>Assessment</td><td>Beside the table: what the values say about the measurement and the space, and what to do (<a href="#assessment">12.3</a>).</td></tr>
+</table>
+<p>The line under the graph says what the axes and lines show. In the decay view the white line is the decay curve (0 dB = all the sound energy still to come), the green line the energy at each moment (0 dB = its peak), and the dashed line the background noise.</p>
+<p>When the decay curve for <span class="ui">All frequencies</span> bends, the shape of the space is not always the reason. If the low frequencies ring longer than the middle, only they are left in the later part, and the slope becomes gentler. Look at the bands one by one.</p>
+<figure><img src="images/impulse_wave_en.png" alt="Impulse response waveform"><figcaption>Figure 9-2　The waveform view. The first line is the direct sound; the later lines are reflections.</figcaption></figure>
+<p><span class="ui">Save as WAV…</span> saves the impulse response; <span class="ui">Open WAV…</span> opens an impulse response measured elsewhere for the same analysis.</p>
+
+<!-- ============================================================ 10 -->
+<h1 id="custom"><span class="no">10</span>Custom screen and arranging graphs</h1>
+<h2>10.1 The custom screen</h2>
+<p>The <span class="ui">Custom</span> tab puts graphs and meters from different measurements on one screen. While tuning a loudspeaker, for example, you can watch the spectrum, the transfer function and the sound level meters together.</p>
+<figure><img src="images/custom_en.png" alt="Custom screen"><figcaption>Figure 10-1　The custom screen (the "Standard" layout)</figcaption></figure>
+<ul>
+  <li><span class="ui">＋ Add</span> places a graph (spectrum, reference, spectrogram; transfer function magnitude, phase, coherence, impulse response, spectrum) or the sound level meters and graphs. Results of the Impulse response tab cannot be placed.</li>
+  <li><b>Drag the title</b> of a tile to move it, <b>drag the ◢ at the bottom right</b> to resize it. Tiles snap to a 12-column grid and never overlap.</li>
+  <li><b>×</b> removes a tile.</li>
+  <li><span class="ui">Save as…</span> keeps a layout; <span class="ui">Layout</span> switches between them (for example "Tuning" and "Show"). Layouts are also stored in session files.</li>
+</ul>
+<div class="box note"><span class="t">The tiles are the real graphs</span>
+Each tile holds the actual graph of its screen, with the same zoom and "?". Change graph settings (resolution, smoothing, …) on the original screen. While the custom screen is shown, that graph's place on its own screen is empty.</div>
+
+<h2>10.2 Arranging the graphs on each screen</h2>
+<ul>
+  <li><b>Order</b>: "<span class="ui">View</span> → <span class="ui">Order of the graphs on this screen…</span>" sets the order from top to bottom.</li>
+  <li><b>Size</b>: drag the border between graphs. The sizes are remembered.</li>
+  <li><b>Show or hide</b>: the buttons on each screen (spectrogram, phase, coherence, …).</li>
+</ul>
+
+<!-- ============================================================ 11 -->
+<h1 id="snapshot"><span class="no">11</span>Snapshots (before and after)</h1>
+<p>A snapshot remembers all the settings and results of one moment (spectrum, transfer function, sound level meter values) together. Use it to compare before and after a change, or yesterday with today.</p>
+<div class="box analogy"><span class="t">Think of it this way: a photo before rearranging the furniture</span>
+Take a photo before you rearrange a room, and afterwards you can check "was it better before?" and put things back if needed. A snapshot is that "before" photo for sound.</div>
+<ol class="steps">
+  <li>At the top right, <span class="ui">Snapshots</span> → <span class="ui">＋ Take a snapshot now</span>.</li>
+  <li>After making changes, choose the snapshot under <span class="ui">Snapshots</span> → <span class="ui">Compare with</span>. A comparison bar appears.</li>
+  <li>Choose how to compare: <span class="ui">Overlay</span> (the snapshot as thin lines; sound level values side by side), <span class="ui">Difference</span> (now − snapshot; above 0 dB means louder now), <span class="ui">A/B</span> (switch between now and the snapshot).</li>
+  <li><span class="ui">Restore its settings…</span> also brings back the measurement settings and screens of that moment (after confirmation; the audio interface, mics and calibration stay as they are).</li>
+  <li><span class="ui">End comparison</span> finishes. Rename or delete snapshots in <span class="ui">Manage snapshots…</span>.</li>
+</ol>
+<div class="two">
+<figure><img src="images/snapshot_overlay_en.png" alt="Overlay"><figcaption>Figure 11-1　Overlay: the thin lines are "Before tuning"</figcaption></figure>
+<figure><img src="images/snapshot_diff_en.png" alt="Difference"><figcaption>Figure 11-2　Difference: what the tuning changed, and by how much</figcaption></figure>
+</div>
+
+<!-- ============================================================ 12 -->
+<h1 id="files"><span class="no">12</span>Choose by purpose, saving, reports, timer, web viewer</h1>
+<h2>12.1 Choose by purpose</h2>
+<p>Not sure what to measure? Press <span class="ui">Choose by purpose</span> at the top right. Pick a goal (loudspeaker frequency response, delay alignment, room acoustics, sound level) and AudioProbe opens the right tab with suitable settings and shows what to prepare.</p>
+<figure><img src="images/purpose_en.png" alt="Choose by purpose" class="small"><figcaption>Figure 12-1　Choose by purpose</figcaption></figure>
+
+<h2>12.2 Sessions, images, PDF reports (File menu)</h2>
+<table>
+  <tr><th style="width:30%">Menu</th><th>Notes</th></tr>
+  <tr><td><span class="ui">Save session…</span> / <span class="ui">Open session…</span></td><td>Puts the measurement settings, screen layout (including the custom screen) and traces in one file, to continue later or on another computer.</td></tr>
+  <tr><td><span class="ui">Save the graphs as PNG…</span></td><td>Saves the measurement screen (tab, settings and graphs) as an image.</td></tr>
+  <tr><td><span class="ui">Save a report as PDF…</span></td><td>Collects everything measured in a PDF: date and time, audio interface, mics and calibration, and for each measurement its settings, assessment, graphs and all values. For reports and records.</td></tr>
+</table>
+
+<h2 id="assessment">12.3 Assessment from the measured values</h2>
+<p>In the PDF report, each spectrum, transfer function, SPL and impulse response section starts with what the values say about the measurement, and what to do. On the impulse response screen the same appears beside the table. Each line has a mark: <b>Good</b> (nothing to do), <b>Check</b> (worth a look or an improvement), <b>Problem</b> (measure again or fix first), <b>Info</b> (how to read it).</p>
+<p>In a report, the spectrum, transfer function and sound level come from the <b>snapshots</b> chosen when saving (several can be chosen; to report the results of now, take a snapshot first). A snapshot keeps the report of the spectrum, transfer function and sound level at the moment it was taken. The impulse response is measured on its own, so it always comes from the current results. With a snapshot for each seat, one report lists the seats one after another and ends with a <b>comparison of the places</b> (the difference in overall level, the difference in tonal balance without it, and a table of 1/3 octave levels per place). Only like measurements are compared (for example spectra measured with pink noise).</p>
+<p>These are fixed rules applied to the numbers: a guide, not a verdict. The values hold for that mic position; confirm with the graphs, your ears and measurements at other positions.</p>
+<table>
+  <tr><th style="width:22%">Item</th><th>Rule</th></tr>
+  <tr><td>Time of the values</td><td>Each section first says which time its values come from. Spectrum and transfer function: set by the averaging (Short, Medium and Long: the last few seconds before the report; a number of frames: those last frames; Until reset: everything since the measurement started, was reset or a setting changed). Not the whole time the application has been open. SPL: Leq, maximum, minimum and peak cover the time since ▶ Measure or Reset; Fast, Slow and the band levels are the values at the moment of the report. Impulse response: the last measurement.</td></tr>
+  <tr><td>Input level</td><td>Spectrum and transfer function: the input gain advice for each measurement mic (close to clipping, too low while playing, less than 20 dB above the background noise, the gain seems to have changed so the calibration may not hold).</td></tr>
+  <tr><td>Spectrum (pink or white noise playing)</td><td>Judged as the response of the loudspeaker and the space (white noise: its own +3 dB per octave taken off). In 1/3 octaves, the deviation from the middle (median of 500 Hz–4 kHz), the low and high frequencies where it is 6 dB below the middle, and peaks and dips of 6 dB or more (three each, largest first). Without a reference the cause of a peak or dip is not known: check it with the transfer function before using an equalizer.</td></tr>
+  <tr><td>Spectrum (generator stopped)</td><td>Judged as background noise. For a calibrated input: the noise rating NR from the unweighted octave bands 63 Hz–8 kHz with typical targets (concert hall and studio NR 15–20, theatre 20–25, lecture hall and classroom 25–30, meeting room and office 30–35), and C-weighted minus A-weighted level (over 10 dB: much low-frequency sound). Tonal components: a 1/3 octave band above both neighbours by 15 dB (25–125 Hz), 8 dB (160–400 Hz) or 5 dB (500 Hz and up); the frequency comes from the FFT lines, and a multiple of the mains frequency (50 or 60 Hz) is reported as hum. Music or voices are not judged good or bad; only their features are described.</td></tr>
+  <tr><td>Spectrum (two or more mics)</td><td>The difference in overall level, and with that taken off, the difference in 1/3 octaves of 125 Hz–8 kHz (a median of 3 dB or less: much the same tonal balance).</td></tr>
+  <tr><td>Coherence</td><td>Median over 100 Hz–10 kHz. 90 % and up enough, 80 % good, 60 % a little low, below that low (measure again). When low and high frequencies differ by more than 15 %, says where it falls and the likely causes. The stretch with 50 % or more is the reliable range.</td></tr>
+  <tr><td>Delay</td><td>The delay still left, from the slope of the phase in the top octave of the reliable range (from 4 kHz). Within 90° of change over that range: matched. Falling to the right: the measured sound arrives later (the delay is set too short); rising: set too long. Not judged when the high frequencies are not reliable. Matched, but the phase beyond ±135°: the polarity may be inverted.</td></tr>
+  <tr><td>Magnitude</td><td>In 1/3 octaves, the deviation from the middle (median of 500 Hz–4 kHz). Within ±3 dB very even, ±6 dB fairly even. Up to three peaks and three dips of 6 dB or more, largest first. A dip where the coherence falls too is treated as a cancellation (reflections): not to be boosted with an equalizer.</td></tr>
+  <tr><td>SPL</td><td>Overload and calibration. When calibrated: LCeq − LAeq over 10 dB means much low-frequency sound; LAeq of 100 dB or more exceeds the international guide for safe listening at venues (100 dB LAeq over 15 minutes); LCpeak of 135 dB(C) or more is where workplace noise rules require hearing protection.</td></tr>
+  <tr><td>Impulse response</td><td>Decay above the background noise (45 dB for T30, 35 dB for T20), reverberation time (mean of 500 Hz and 1 kHz) and how much the space rings, bass ratio, straightness of the decay (T30 more than 10 % longer than T20), EDT / T30, D/R, STI and D50. The details are in the "?" of the Assessment on the screen.</td></tr>
+</table>
+
+<h2>12.4 Timer (Tools menu)</h2>
+<p>"<span class="ui">Tools</span> → <span class="ui">Timer…</span>" captures spectrum or transfer function results automatically at set intervals, and starts and stops sound level logging at set times. Use it to record long-term changes (air conditioning cycling, noise at different times of day). Captured results are kept in the folder you choose.</p>
+
+<h2>12.5 Web viewer (Tools menu)</h2>
+<p>"<span class="ui">Tools</span> → <span class="ui">Web viewer…</span>" shows the results in the browser of a phone, tablet or computer on the same network. Handy for checking sound level or the transfer function while walking around the audience area.</p>
+<ol class="steps">
+  <li>Start the web viewer and scan the QR code with a phone, or type the address.</li>
+  <li>The first time, enter the <b>connection code</b> shown (so strangers cannot watch).</li>
+  <li>AudioProbe creates its own encryption certificate, so the browser may say the page is "not secure". Check what is shown, then continue.</li>
+  <li>If it does not connect, allow AudioProbe in the Windows firewall (a button on the screen does this).</li>
+</ol>
+
+<!-- ============================================================ 13 -->
+<h1 id="recipes"><span class="no">13</span>Measurement recipes</h1>
+
+<h2 id="recipe-eq">13.1 System tuning with EQ</h2>
+<p><b>Goal</b>: measure the colour added by the loudspeaker and the venue and bring it closer to flat with the DSP or console EQ.</p>
+<ol class="steps">
+  <li>Connect as in <a href="#connect">3.2</a>. Take the reference <b>before</b> the EQ (DSP), so the EQ's effect is included.</li>
+  <li>Put the mic at a typical seat, at ear height. Open <span class="ui">Transfer function</span>, press <span class="ui">▶ Measure</span>, then <span class="ui">▶ Generate</span> pink noise. Raise the level gradually to 20 dB or more above the background noise.</li>
+  <li>Check the delay is found and the coherence is high in the bands you want to correct (above about 80 %, ideally 90 %).</li>
+  <li>Take a snapshot "Before tuning". Capturing traces at 3 to 5 seats and averaging them is even better.</li>
+  <li>With 1/6 to 1/3 octave smoothing, look at the overall shape and cut the <b>broad peaks</b> first, with a low Q (wide bandwidth). Work mainly with cuts; do not boost dips too much.</li>
+  <li>Use the snapshot <span class="ui">Difference</span> to check that the EQ does what you intended.</li>
+  <li>Always finish by listening to a reference track you know well. Measurement helps the ear; it does not replace it.</li>
+</ol>
+
+<h2 id="recipe-delay">13.2 Time-aligning a delay loudspeaker</h2>
+<p><b>Goal</b>: make a helper loudspeaker (for example under a balcony) arrive at the same time as the mains. The same steps align mains and front fills (small loudspeakers at the stage lip for the front rows). Mains and subs are aligned by matching their phase lines around the crossover, not by the delay value (<a href="#transfer">7.2</a>).</p>
+<ol class="steps">
+  <li>Put the mic where both loudspeakers are about equally loud (around the start of the delay loudspeaker's area).</li>
+  <li>Play only the mains (delay muted) and press <span class="ui">Find delay</span> on the <span class="ui">Transfer function</span> (for example 28.4 ms).</li>
+  <li>Play only the delay loudspeaker (mains muted) and measure the same way (for example 9.1 ms).</li>
+  <li>Set the difference (28.4 − 9.1 = 19.3 ms) as the delay on the delay loudspeaker's DSP output.</li>
+  <li>Play both and check that the phase lines join and there is no deep dip in the magnitude.</li>
+  <li>To keep the image on the stage, add a few ms afterwards (up to about 10 ms). The extra time brings comb filtering where both overlap, so keep it small. If the delay loudspeaker is much louder than the mains, the image is pulled back anyway.</li>
+</ol>
+
+<h2 id="recipe-spl">13.3 Level monitoring and logging during the show</h2>
+<ol class="steps">
+  <li>Do the SPL calibration (<a href="#splcal">4.4</a>).</li>
+  <li>Put the mic at a typical audience position or at FOH (the mix position).</li>
+  <li>On <span class="ui">Sound level</span>, set meters such as LAeq,1 min, LAFmax and LCpeak.</li>
+  <li>Choose <span class="ui">Log every</span> and press <span class="ui">● Record</span>. Afterwards, export a PDF report or CSV from <span class="ui">Logs…</span>.</li>
+  <li>With a screen next to the FOH console, show the meters large in a separate window so the engineer always sees them.</li>
+</ol>
+
+<h2 id="recipe-rt">13.4 Measuring a room's reverberation time</h2>
+<ol class="steps">
+  <li>Put the source loudspeaker on the stage, for example. For values comparable with other rooms (the room itself), use an omnidirectional source; with the PA loudspeaker the results describe that system in the room (EDT, C50, C80 and D50 depend strongly on how directional the source is). Place mics at several audience positions (several mics at once if you have them).</li>
+  <li>On <span class="ui">Impulse response</span>: signal <b>Sweep</b>, length 5 to 10 s, decay time longer than the reverberation.</li>
+  <li>Switch off the air conditioning, ask for quiet and press <span class="ui">● Measure with a sweep</span>.</li>
+  <li>Check the dynamic range is 45 dB or more in each band you read, then read T30 per octave (values in brackets are not reliable). If only the bass is long, the room tends to sound boomy.</li>
+  <li>Keep a record with <span class="ui">Save a report as PDF…</span>.</li>
+</ol>
+
+<!-- ============================================================ 14 -->
+<h1 id="trouble"><span class="no">14</span>Common problems and fixes</h1>
+<table>
+  <tr><th style="width:32%">Problem</th><th>Likely causes and fixes</th></tr>
+  <tr><td>The input meter does not move</td><td>Phantom power (+48 V) off, cable in the wrong socket, input set to "Not used" in the I/O setup. Check the message at the bottom too.</td></tr>
+  <tr><td>"No audio device found"</td><td>Interface not connected, not powered, or no driver installed. Connect it and press <span class="ui">▶ Measure</span> again.</td></tr>
+  <tr><td>Sound drops out, graphs stall</td><td>Make the buffer size larger. Close other heavy applications.</td></tr>
+  <tr><td>No transfer function shown</td><td>No reference input, no signal on the reference (is the test signal on the reference output?), or the mic is too quiet.</td></tr>
+  <tr><td>Coherence low everywhere</td><td>Test signal too quiet (lost in background noise), delay wrong (turn Auto on), or measuring a sound that does not come from the reference.</td></tr>
+  <tr><td>Phase spinning wildly</td><td>The delay is wrong. Turn <span class="ui">Auto</span> on or press <span class="ui">Find delay</span>.</td></tr>
+  <tr><td>Moving the mic slightly changes the graph a lot</td><td>Comb filtering from reflections. Move the mic away from floor, desk and walls. Use the average of several positions.</td></tr>
+  <tr><td>Sound level values look wrong</td><td>No SPL calibration, or the gain was changed after calibrating. Calibrate again.</td></tr>
+  <tr><td>Impulse response values vary</td><td>Noise during the measurement, output too quiet (not enough dynamic range), decay time too short.</td></tr>
+  <tr><td>Feedback</td><td>Stop the output at once. Check that the measurement mic is not open on a console channel or in a monitor mix, lower the level and try again.</td></tr>
+</table>
+<div class="box tip"><span class="t">Press "?" first</span>
+The "?" next to messages and buttons lists the problems most likely at that spot and what to do.</div>
+
+<!-- ============================================================ 15 -->
+<h1 id="glossary"><span class="no">15</span>Glossary</h1>
+<dl class="terms">
+  <dt>RTA (real-time analyser)</dt><dd>Splits sound into frequencies and shows the level of each as it happens. The Spectrum tab in AudioProbe.</dd>
+  <dt>Octave</dt><dd>A doubling of frequency. 1/3 octave is a third of that interval (a frequency ratio of about 1.26).</dd>
+  <dt>dBFS</dt><dd>dB relative to the largest digital value. Above 0 dBFS the signal clips.</dd>
+  <dt>dB SPL</dt><dd>Sound pressure level, with 20 µPa as 0 dB. 94 dB SPL is 1 Pa.</dd>
+  <dt>Clipping</dt><dd>The signal exceeds the maximum and the tops of the wave are cut off. Results become wrong.</dd>
+  <dt>Gain</dt><dd>How much an input signal is amplified, set with the interface knob.</dd>
+  <dt>Phantom power (+48 V)</dt><dd>Power for condenser mics (including measurement mics), sent through the mic cable.</dd>
+  <dt>Reference</dt><dd>The signal as sent to the loudspeaker; "what was sent" in the transfer function.</dd>
+  <dt>Transfer function</dt><dd>The ratio of mic to reference: how much the system makes each frequency louder or quieter, and how much it delays it.</dd>
+  <dt>Magnitude</dt><dd>The level part of the transfer function (dB).</dd>
+  <dt>Phase</dt><dd>The timing offset of a wave as an angle (one cycle = 360°).</dd>
+  <dt>Coherence</dt><dd>How reliable the transfer function result is (0 to 100 %).</dd>
+  <dt>Delay</dt><dd>The time the sound takes to arrive. 1 ms is about 34 cm.</dd>
+  <dt>Comb filtering</dt><dd>The same sound overlapping with a time gap, giving regular dips.</dd>
+  <dt>Smoothing</dt><dd>Evening out fine jaggedness to make the shape easier to read.</dd>
+  <dt>Averaging</dt><dd>Combining results from several moments to reduce flicker.</dd>
+  <dt>FFT</dt><dd>The calculation that splits sound into frequencies.</dd>
+  <dt>Window</dt><dd>Smooths the edges of the sound before the FFT. Usually Hann.</dd>
+  <dt>Pink noise</dt><dd>Noise with the same energy in every octave. The basic measurement signal.</dd>
+  <dt>Sweep</dt><dd>A signal gliding from low to high, used for impulse responses.</dd>
+  <dt>Impulse response</dt><dd>The record of how a space or system answers a single short sound.</dd>
+  <dt>Reverberation time (RT60, T20, T30)</dt><dd>The time for sound to fall by 60 dB.</dd>
+  <dt>EDT</dt><dd>Reverberation time calculated from the first 10 dB of the decay.</dd>
+  <dt>C50, C80, D50</dt><dd>C50 and C80: early energy (first 50 or 80 ms) against late energy, in dB. D50: the share of the total energy arriving in the first 50 ms, in %. Measures of clarity.</dd>
+  <dt>STI</dt><dd>Speech transmission index, from 0 to 1.</dd>
+  <dt>Background noise</dt><dd>The sound present without the sound being measured (air conditioning, outside noise…).</dd>
+  <dt>A, C, Z weighting</dt><dd>Frequency weightings that imitate hearing.</dd>
+  <dt>Fast, Slow</dt><dd>Speed of the meter (time constant): Fast 125 ms, Slow 1 s.</dd>
+  <dt>Leq (equivalent level)</dt><dd>The average energy over a time, in dB.</dd>
+  <dt>L10, L50, L90</dt><dd>Levels exceeded for 10 %, 50 % and 90 % of the measured time.</dd>
+  <dt>Trace</dt><dd>A captured result kept for comparison with later measurements.</dd>
+  <dt>Snapshot</dt><dd>All settings and results of one moment, remembered together.</dd>
+  <dt>Session</dt><dd>A file with settings, screen layout and traces.</dd>
+</dl>
+<h2>Words used on site</h2>
+<dl class="terms">
+  <dt>Load-in, soundcheck, system tuning</dt><dd>Load-in is setting up and cabling the equipment. System tuning is measuring and adjusting EQ, delay and levels so the loudspeaker system suits the venue; it usually comes before soundcheck.</dd>
+  <dt>FOH</dt><dd>Front of house: the mix position in the audience area, or the loudspeakers for the audience.</dd>
+  <dt>Preamp (head amp)</dt><dd>Amplifies the tiny mic signal; its knob is the gain.</dd>
+  <dt>DSP (loudspeaker processor)</dt><dd>Handles EQ, delay, crossover and limiting for each loudspeaker line.</dd>
+  <dt>EQ, cut, boost, Q</dt><dd>EQ changes the level of frequency ranges. Cut lowers, boost raises. Q sets the width: higher Q is narrower, lower Q is wider and gentler.</dd>
+  <dt>Mains, subs, front fill, delay</dt><dd>Mains: the main loudspeakers. Subs: subwoofers. Front fills: small loudspeakers at the stage lip for the front rows. Delays: helper loudspeakers further back.</dd>
+  <dt>Monitors (wedges)</dt><dd>Loudspeakers that let performers hear themselves.</dd>
+  <dt>Matrix, aux</dt><dd>Console outputs besides the main mix, used for feeds such as delays or a measurement reference.</dd>
+  <dt>Headroom</dt><dd>The margin between the present level and clipping (0 dBFS).</dd>
+  <dt>Signal-to-noise (S/N)</dt><dd>The difference between the signal and the noise. More is better for measurement.</dd>
+  <dt>Time alignment</dt><dd>Delaying loudspeakers so their sound arrives together.</dd>
+  <dt>Polarity</dt><dd>Whether a waveform is upright or inverted. Loudspeakers in opposite polarity cancel where they overlap (most at equal level and equal arrival time).</dd>
+  <dt>Room modes</dt><dd>Low-frequency resonances set by the room's dimensions; certain bass notes ring on and sound boomy.</dd>
+  <dt>Hum</dt><dd>Mains noise at 50 or 60 Hz and its harmonics.</dd>
+  <dt>Coverage area, measurement position</dt><dd>The seats a loudspeaker is meant for; the place where the measurement mic stands.</dd>
+  <dt>Splay, tilt</dt><dd>The horizontal angle and the vertical angle of a loudspeaker.</dd>
+</dl>
+<p style="margin-top:40px;color:#566074;font-size:0.9rem">AudioProbe is open-source software released under the GPLv3. The components it uses and their licences are listed under "<span class="ui">Help</span> → <span class="ui">About AudioProbe</span>". Latest version and downloads: <a href="https://apps.fhs.co.jp/audioprobe/">https://apps.fhs.co.jp/audioprobe/</a>. Contact: <a href="mailto:apps@fhs.fukuoka.jp">apps@fhs.fukuoka.jp</a></p>
+
+</main>
+<script>
+// Printing: keep each heading with what follows it (a short lead-in and its
+// picture, box, short list or short table, or the next heading's group), so
+// no heading is left alone at the bottom of a page.
+(function () {
+  var bounded = function (el) {
+    if (!el) return false;
+    if (el.tagName === 'FIGURE' || el.classList.contains('two') || el.classList.contains('box') ||
+        el.classList.contains('keep')) return true;
+    if (el.tagName === 'OL' || el.tagName === 'UL') return el.children.length <= 7;
+    if (el.tagName === 'TABLE') return el.rows.length <= 6;
+    return false;
+  };
+  var heads = Array.prototype.slice.call(document.querySelectorAll('main h2, main h3, main h4')).reverse();
+  heads.forEach(function (h) {
+    if (h.closest('nav') || h.closest('.cover')) return;
+    var next = h.nextElementSibling;
+    if (!next) return;
+    var group = [h];
+    if (bounded(next)) group.push(next);
+    else if (next.tagName === 'P') {
+      group.push(next);
+      var after = next.nextElementSibling;
+      if (next.textContent.length < 220 && bounded(after)) group.push(after);
+    }
+    if (group.length < 2) return;
+    var keep = document.createElement('div');
+    keep.className = 'keep';
+    h.parentNode.insertBefore(keep, h);
+    group.forEach(function (el) { keep.appendChild(el); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+app-id: io.github.toshiyaaa.AudioProbe
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+command: audioprobe
+
+finish-args:
+  # Display
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Audio: PulseAudio / PipeWire, and PipeWire's JACK socket
+  - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0
+  # Web viewer: a small server for browsers on the same network (off until the user turns it on)
+  - --share=network
+  # Added later only when needed (keep permissions minimal):
+  #   --device=all      direct ALSA hardware access
+
+modules:
+  - name: audioprobe
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DAUDIOPROBE_BUILD_TESTS=OFF
+    sources:
+      - type: dir
+        path: ..
+        skip:
+          - build
+          - build-flatpak
+          - .flatpak-builder
+          - repo

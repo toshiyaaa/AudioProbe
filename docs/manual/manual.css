@@ -1,0 +1,173 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* AudioProbe user manual: one look for the English and Japanese editions,
+   on screen and printed (A4). */
+:root {
+  --ink: #1d2330;
+  --muted: #566074;
+  --line: #d9dee8;
+  --soft: #f3f6fa;
+  --teal: #12a594;
+  --teal-soft: #e3f6f3;
+  --pink: #e0466b;
+  --pink-soft: #fde9ee;
+  --lav: #7b61d6;
+  --lav-soft: #efeafd;
+  --amber: #c98200;
+  --amber-soft: #fff4dc;
+  --night: #161a22;
+}
+* { box-sizing: border-box; }
+html { font-size: 15px; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", "Noto Sans", sans-serif;
+  line-height: 1.7;
+}
+:lang(ja) body, body:lang(ja) { line-height: 1.85; }
+main { max-width: 980px; margin: 0 auto; padding: 24px 32px 80px; }
+
+/* Cover */
+.cover {
+  background: var(--night);
+  color: #fff;
+  border-radius: 18px;
+  padding: 48px 44px 40px;
+  margin: 8px 0 36px;
+  position: relative;
+  overflow: hidden;
+}
+.cover h1 { font-size: 2.6rem; margin: 0 0 4px; letter-spacing: 0.5px; border: 0; padding: 0; color: #fff; }
+.cover .sub { font-size: 1.25rem; color: #8fe9dc; margin: 0 0 22px; }
+.cover p { color: #d6dbe6; max-width: 640px; }
+.cover .edition { color: #9aa3b5; font-size: 0.9rem; margin-top: 26px; }
+.cover svg { position: absolute; right: 28px; bottom: 22px; opacity: 0.95; }
+
+/* Headings */
+h1 {
+  font-size: 1.85rem;
+  margin: 56px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--teal);
+  page-break-before: always;
+  break-before: page;
+}
+h1.first { page-break-before: avoid; break-before: avoid; }
+h1 .no { color: var(--teal); margin-right: 10px; }
+h2 { font-size: 1.35rem; margin: 38px 0 10px; padding-left: 12px; border-left: 5px solid var(--teal); }
+h3 { font-size: 1.1rem; margin: 26px 0 8px; }
+h4 { font-size: 1rem; margin: 18px 0 6px; color: var(--muted); }
+p { margin: 8px 0 12px; }
+ul, ol { margin: 6px 0 14px; padding-left: 1.6em; }
+li { margin: 3px 0; }
+a { color: #0d7f73; }
+code, kbd {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 0.92em;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 5px;
+}
+.ui {
+  display: inline-block;
+  font-weight: 600;
+  background: #eef1f6;
+  border: 1px solid #cfd6e2;
+  border-radius: 7px;
+  padding: 0 7px;
+  line-height: 1.5;
+  font-size: 0.93em;
+  white-space: nowrap;
+}
+
+/* Table of contents */
+nav.toc { background: var(--soft); border-radius: 14px; padding: 18px 26px; margin: 18px 0 30px; }
+nav.toc h2 { border: 0; padding: 0; margin: 4px 0 10px; }
+nav.toc ol { columns: 2; column-gap: 36px; margin: 0; }
+nav.toc li { break-inside: avoid; }
+nav.toc a { text-decoration: none; color: var(--ink); }
+
+/* Boxes */
+.box { border-radius: 12px; padding: 12px 18px; margin: 16px 0; break-inside: avoid; }
+.box > .t { font-weight: 700; display: block; margin-bottom: 4px; }
+.analogy { background: var(--lav-soft); border-left: 6px solid var(--lav); }
+.analogy > .t::before { content: "💡 "; }
+.tip { background: var(--teal-soft); border-left: 6px solid var(--teal); }
+.tip > .t::before { content: "✔ "; }
+.warn { background: var(--pink-soft); border-left: 6px solid var(--pink); }
+.warn > .t::before { content: "⚠ "; }
+.note { background: var(--amber-soft); border-left: 6px solid var(--amber); }
+.note > .t::before { content: "✎ "; }
+
+/* Figures */
+figure { margin: 18px 0 22px; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; border-radius: 10px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18); }
+figure img.small { max-width: 62%; }
+figure img.tiny { max-width: 36%; }
+figure svg { max-width: 100%; height: auto; }
+figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+.two { display: flex; gap: 18px; align-items: flex-start; }
+.two > * { flex: 1; }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; font-size: 0.95rem; break-inside: avoid; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--soft); }
+td.num { text-align: right; white-space: nowrap; }
+
+/* Step lists */
+ol.steps { counter-reset: s; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: s; position: relative; padding-left: 42px; margin: 10px 0; }
+ol.steps > li::before {
+  content: counter(s);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  line-height: 28px;
+}
+dl.terms dt { font-weight: 700; margin-top: 12px; }
+dl.terms dd { margin: 2px 0 8px 1.4em; }
+
+/* Callout numbers on screenshots */
+.callouts { list-style: none; padding: 0; }
+.callouts li { margin: 6px 0; padding-left: 34px; position: relative; }
+.callouts li b.n {
+  position: absolute; left: 0; top: 2px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--pink); color: #fff; font-size: 0.85rem; text-align: center; line-height: 24px;
+}
+
+@media print {
+  @page { size: A4; margin: 14mm 13mm 16mm; }
+  html { font-size: 10.5pt; }
+  main { max-width: none; padding: 0; }
+  nav.toc ol { columns: 2; }
+  a { color: inherit; text-decoration: none; }
+  .cover { margin-top: 0; }
+  /* A heading never stays alone at the bottom of a page. */
+  h1, h2, h3, h4, .box > .t { break-after: avoid; page-break-after: avoid; }
+  h1 { margin-top: 0; }
+  p, li, dd { orphans: 3; widows: 3; }
+  /* Pictures small enough to share a page with their text. */
+  figure { margin: 10px 0 14px; }
+  figure img { box-shadow: none; border: 1px solid #ccc; max-height: 105mm; width: auto; }
+  figure img.small { max-height: 85mm; }
+  .two figure img { max-height: 70mm; }
+  figure svg { max-height: 62mm; width: auto; }
+  /* Long tables may continue on the next page, but never in the middle of a row. */
+  table { break-inside: auto; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  tr:first-child, tr:nth-child(2) { break-after: avoid; page-break-after: avoid; }
+  .keep { break-inside: avoid; page-break-inside: avoid; }
+  dl.terms dt { break-after: avoid; }
+  dl.terms dd { break-inside: avoid; }
+}

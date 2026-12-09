@@ -1,0 +1,28 @@
+{
+  "format": "audioprobe-trace",
+  "version": 1,
+  "app": "AudioProbe 0.1.0",
+  "saved": "2026-12-07T12:00:00Z",
+  "name": "Main L, seat 12",
+  "color": "#a78bfa",
+  "visible": true,
+  "measured": "2026-12-07T11:59:30Z",
+  "measurement": {
+    "type": "transfer",
+    "device": "Example Interface",
+    "reference": "In 2",
+    "mic": "In 1",
+    "sampleRateHz": 48000,
+    "fftSize": 8,
+    "averageFrames": 24,
+    "delayMs": 3.25
+  },
+  "data": {
+    "binSpacingHz": 6000,
+    "magnitudeReference": "dB relative to the reference signal",
+    "magnitudeDb": [-6.0206, 0, 3.5, -12, -20],
+    "phaseDeg": [0, 90, -90, 180, 45],
+    "coherence": [1, 0.95, 0.5, 0.25, 0]
+  },
+  "futureField": {"kept": true}
+}

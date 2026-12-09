@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.toshiyaaa.AudioProbe</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>AudioProbe</name>
+  <summary>Acoustic measurement for sound systems and rooms</summary>
+  <summary xml:lang="ja">音響システムと空間の音響測定</summary>
+  <description>
+    <p>
+      AudioProbe measures sound systems and rooms with your own audio interface and
+      measurement microphone. It aims to be easy to understand and quick to start.
+    </p>
+    <p xml:lang="ja">
+      手持ちのオーディオインターフェースと測定マイクで、スピーカーや部屋の音を測ります。
+      分かりやすく、すぐに使えることを目指しています。
+    </p>
+    <p>Planned measurements:</p>
+    <ul>
+      <li>Real-time spectrum (RTA) and spectrograph</li>
+      <li>Dual-channel transfer function: magnitude, phase, coherence, delay finder</li>
+      <li>Impulse response: reverberation time, clarity, STI</li>
+      <li>Sound level meters with Leq and logging</li>
+      <li>Microphone calibration</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.toshiyaaa.AudioProbe.desktop</launchable>
+  <url type="homepage">https://apps.fhs.co.jp/audioprobe/</url>
+  <url type="vcs-browser">https://github.com/toshiyaaa/AudioProbe</url>
+  <url type="contact">mailto:apps@fhs.fukuoka.jp</url>
+  <developer id="io.github.toshiyaaa">
+    <name>toshiyaaa</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Engineering</category>
+  </categories>
+  <releases>
+    <release version="0.1.0" date="2026-12-07" type="development">
+      <description>
+        <p>Development preview: application shell, language switch, audio device list.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=AudioProbe
+GenericName=Acoustic Measurement
+GenericName[ja]=音響測定
+Comment=Measure sound systems and rooms: spectrum, transfer function, impulse response and sound level
+Comment[ja]=スピーカーと部屋の音を測る：スペクトラム、伝達関数、インパルス応答、音圧レベル
+Exec=audioprobe
+Icon=io.github.toshiyaaa.AudioProbe
+Terminal=false
+Categories=AudioVideo;Audio;Engineering;
+Keywords=RTA;FFT;analyzer;acoustics;measurement;SPL;transfer function;impulse response;
+Keywords[ja]=RTA;FFT;アナライザー;音響;測定;音圧;伝達関数;インパルス応答;
+StartupWMClass=audioprobe

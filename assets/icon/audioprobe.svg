@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>AudioProbe</title>
+  <!-- Flat, in the colours of the application: a graph card with two traces. -->
+  <defs>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2ed3bf" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#2ed3bf" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="card"><rect x="24" y="24" width="464" height="464" rx="108"/></clipPath>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="#1c202a"/>
+  <rect x="27" y="27" width="458" height="458" rx="105" fill="none" stroke="#303545" stroke-width="6"/>
+  <g clip-path="url(#card)">
+    <!-- grid -->
+    <g stroke="#ffffff" stroke-opacity="0.09" stroke-width="5">
+      <line x1="24" y1="176" x2="488" y2="176"/>
+      <line x1="24" y1="256" x2="488" y2="256"/>
+      <line x1="24" y1="336" x2="488" y2="336"/>
+      <line x1="176" y1="24" x2="176" y2="488"/>
+      <line x1="336" y1="24" x2="336" y2="488"/>
+    </g>
+    <!-- second trace (pink, like input 2) -->
+    <path d="M70 318 C130 318 150 292 196 300 S280 330 318 312 S400 270 446 286"
+          fill="none" stroke="#ff7eb6" stroke-width="16" stroke-linecap="round" stroke-opacity="0.85"/>
+    <!-- main trace (teal) with its soft fill -->
+    <path d="M70 262 C122 262 140 170 196 178 S262 262 304 236 S392 132 446 150 L446 488 L70 488 Z"
+          fill="url(#fill)"/>
+    <path d="M70 262 C122 262 140 170 196 178 S262 262 304 236 S392 132 446 150"
+          fill="none" stroke="#2ed3bf" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
