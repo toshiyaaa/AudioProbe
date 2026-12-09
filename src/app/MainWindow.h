@@ -72,7 +72,7 @@ protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
-    enum class Problem { None, OpenFailed, DeviceNotFound, StreamLost };
+    enum class Problem { None, OpenFailed, DeviceNotFound, StreamLost, DifferentDevices };
 
     void buildUi();
     void retranslateUi();

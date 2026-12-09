@@ -170,7 +170,7 @@ public:
         connect(picker_, &DevicePicker::changed, this, &QWizardPage::completeChanged);
         retranslate();
     }
-    bool isComplete() const override { return picker_->inputChannelCount() > 0; }
+    bool isComplete() const override { return picker_->inputChannelCount() > 0 && picker_->sameHardware(); }
     DevicePicker *picker() const { return picker_; }
     void retranslate() override
     {

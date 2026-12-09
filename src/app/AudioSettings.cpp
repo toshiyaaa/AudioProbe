@@ -2,6 +2,9 @@
 #include "app/AudioSettings.h"
 #include "app/Theme.h"
 
+#include "audio/AudioSystem.h"
+#include "audio/DeviceIdentity.h"
+
 #include <QCoreApplication>
 #include <QSettings>
 #include <QUrl>
@@ -31,6 +34,17 @@ ap::audio::StreamRequest AudioConfig::toRequest() const
     r.sampleRate = sampleRate;
     r.bufferFrames = bufferFrames;
     return r;
+}
+
+bool AudioConfig::sameHardware() const
+{
+    if (inputDevice.isEmpty() || outputDevice.isEmpty() || inputDevice == outputDevice)
+        return true;
+    ap::audio::ApiInfo api;
+    for (const auto &a : ap::audio::AudioSystem::availableApis())
+        if (QString::fromStdString(a.id) == apiId)
+            api = a;
+    return ap::audio::sameHardware(api, inputDevice.toStdString(), outputDevice.toStdString());
 }
 
 AudioConfig AudioSettings::load()

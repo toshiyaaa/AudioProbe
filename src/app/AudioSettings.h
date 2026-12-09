@@ -48,6 +48,9 @@ struct AudioConfig {
     unsigned bufferFrames = 512;
 
     bool isValid() const { return !apiId.isEmpty() && (!inputDevice.isEmpty() || !outputDevice.isEmpty()); }
+    // Input and output on one piece of hardware (one word clock), or only one
+    // of them used. AudioProbe does not measure across two devices.
+    bool sameHardware() const;
     ap::audio::StreamRequest toRequest() const;
 };
 

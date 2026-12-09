@@ -98,8 +98,10 @@ AudioSettingsDialog::AudioSettingsDialog(const AudioConfig &config, const MicLib
     layout->addWidget(buttons_);
 
     connect(picker_, &DevicePicker::changed, this, &AudioSettingsDialog::rebuildTables);
+    connect(picker_, &DevicePicker::changed, this, &AudioSettingsDialog::updateOkButton);
     retranslateUi();
     rebuildTables();
+    updateOkButton();
     theme::resizeWithinScreen(this, 640, 640);
 }
 
@@ -210,6 +212,14 @@ void AudioSettingsDialog::setLocked(bool locked)
     outputs_->setEnabled(!locked);
     buttons_->setStandardButtons(locked ? QDialogButtonBox::Close
                                         : QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
+    updateOkButton();
+}
+
+void AudioSettingsDialog::updateOkButton()
+{
+    // Two different devices are not accepted (different word clocks).
+    if (QPushButton *ok = buttons_->button(QDialogButtonBox::Ok))
+        ok->setEnabled(picker_->sameHardware());
 }
 
 }  // namespace ap::app

@@ -1191,24 +1191,26 @@ HelpContent helpContent(HelpTopic topic)
         "ered separately for each device.<br><br><b>Messages</b><br>• <b>(not found)</b> after the "
         "name: the saved device is not connected now. Connect it, or choose another one.<br>• If th"
         "e interface is missing: check the cable and power, then reopen <b>I/O setup</b>. If it sti"
-        "ll does not appear, try another <b>Audio system</b>.<br><br><b>Caution</b><br>For the tran"
-        "sfer function, the measurement mic and the reference signal must come into the same input "
-        "device. Two different devices have different clocks, and the result drifts.")};
+        "ll does not appear, try another <b>Audio system</b>.<br><br><b>Caution</b><br>• For the tr"
+        "ansfer function, the measurement mic and the reference signal must come into the same inpu"
+        "t device.<br>• The input and the output must be the same device (or choose <b>(No output)<"
+        "/b>). Two different devices run on different word clocks: the test signal and the recordin"
+        "g drift apart, and the results become wrong. AudioProbe does not accept two different devi"
+        "ces: a message appears and <b>OK</b> stays unavailable.")};
     case HelpTopic::IoOutputDevice:
         return {QCoreApplication::translate("ap::app::HelpTexts", "Output device"),
                 QCoreApplication::translate("ap::app::HelpTexts",
         "<b>What is it?</b><br>The device that plays the test signals of the <b>signal generator</b"
         "> (pink noise, sine and so on). Each entry shows the name and the number of outputs.<br><b"
-        "r><b>How to choose</b><br>• Usually choose the same audio interface as the input device. F"
-        "or the transfer function, the reference signal is easiest to take from one of its outputs."
-        "<br>• <b>(No output)</b>: nothing is played. Choose it when you only listen (spectrum of m"
-        "usic, sound level) or when another device makes the test signal. The generator cannot be u"
-        "sed then.<br>• After choosing, the <b>Outputs</b> table shows one row per output.<br><br><"
-        "b>Cautions</b><br>• <b>(not found)</b> after the name: the saved device is not connected n"
-        "ow.<br>• Before you press <b>▶ Generate</b>, check where this output goes. Turn the amplif"
-        "ier or mixer down first; a test signal can be very loud.<br>• Some audio systems allow onl"
-        "y one device at a time. If the interface cannot be opened, choose the same device for inpu"
-        "t and output.")};
+        "r><b>How to choose</b><br>• Choose the same audio interface as the input device. A differe"
+        "nt device is not accepted: two devices run on different word clocks, and the measurement w"
+        "ould drift. For the transfer function, the reference signal is easiest to take from one of"
+        " its outputs.<br>• <b>(No output)</b>: nothing is played. Choose it when you only listen ("
+        "spectrum of music, sound level) or when another device makes the test signal. The generato"
+        "r cannot be used then.<br>• After choosing, the <b>Outputs</b> table shows one row per out"
+        "put.<br><br><b>Cautions</b><br>• <b>(not found)</b> after the name: the saved device is no"
+        "t connected now.<br>• Before you press <b>▶ Generate</b>, check where this output goes. Tu"
+        "rn the amplifier or mixer down first; a test signal can be very loud.")};
     case HelpTopic::IoRate:
         return {QCoreApplication::translate("ap::app::HelpTexts", "Sample rate"),
                 QCoreApplication::translate("ap::app::HelpTexts",

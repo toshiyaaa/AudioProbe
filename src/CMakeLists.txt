@@ -15,6 +15,8 @@ add_library(audioprobe_core STATIC
     audio/AudioEngine.cpp
     audio/AudioEngine.h
     audio/AudioSystem.cpp
+    audio/DeviceIdentity.cpp
+    audio/DeviceIdentity.h
     audio/AudioSystem.h
     audio/AudioTypes.h
     audio/LevelMeters.h
@@ -47,10 +49,10 @@ add_library(audioprobe_core STATIC
     dsp/Generator.h
 )
 if(WIN32)
-    target_sources(audioprobe_core PRIVATE audio/WasapiExclusive.cpp audio/DriverPanelWin.cpp)
+    target_sources(audioprobe_core PRIVATE audio/WasapiExclusive.cpp audio/DriverPanelWin.cpp audio/DeviceIdentityWin.cpp)
     target_link_libraries(audioprobe_core PRIVATE avrt ole32)
 else()
-    target_sources(audioprobe_core PRIVATE audio/DriverPanelOther.cpp)
+    target_sources(audioprobe_core PRIVATE audio/DriverPanelOther.cpp audio/DeviceIdentityOther.cpp)
 endif()
 target_include_directories(audioprobe_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(audioprobe_core PUBLIC rtaudio pocketfft)

@@ -35,6 +35,7 @@ public:
 
 private:
     void rebuildTables();
+    void updateOkButton();
     void retranslateUi();
 
     const MicLibrary *mics_ = nullptr;

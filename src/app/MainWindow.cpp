@@ -1030,14 +1030,18 @@ void MainWindow::startAudio()
     }
 
     std::string detail;
-    const auto err = config_.isValid() ? engine_.start(config_.toRequest(), &detail)
-                                       : ap::audio::StartError::InputDeviceNotFound;
+    // Settings saved by an older version may name two different devices:
+    // they are not opened (different word clocks), I/O setup is offered.
+    const bool differentDevices = config_.isValid() && !config_.sameHardware();
+    const auto err = differentDevices ? ap::audio::StartError::OpenFailed
+                     : config_.isValid() ? engine_.start(config_.toRequest(), &detail)
+                                         : ap::audio::StartError::InputDeviceNotFound;
     problemDetail_ = QString::fromStdString(detail);
     switch (err) {
     case ap::audio::StartError::None: problem_ = Problem::None; break;
     case ap::audio::StartError::InputDeviceNotFound:
     case ap::audio::StartError::OutputDeviceNotFound: problem_ = Problem::DeviceNotFound; break;
-    default: problem_ = Problem::OpenFailed; break;
+    default: problem_ = differentDevices ? Problem::DifferentDevices : Problem::OpenFailed; break;
     }
 
     const auto &info = engine_.info();
@@ -1528,6 +1532,13 @@ void MainWindow::updateMessage()
     case Problem::StreamLost:
         showMessage(Error, tr("The audio interface stopped working. It may have been disconnected."),
                     tr("Measure again"), RestartAudio);
+        return;
+    case Problem::DifferentDevices:
+        showMessage(Error,
+                    tr("The input \"%1\" and the output \"%2\" are different devices. Choose the same device for "
+                       "both in I/O setup: two devices run on different word clocks, and the measurement would drift.")
+                        .arg(config_.inputDevice, config_.outputDevice),
+                    tr("I/O setup…"), OpenSettings);
         return;
     case Problem::None:
         break;

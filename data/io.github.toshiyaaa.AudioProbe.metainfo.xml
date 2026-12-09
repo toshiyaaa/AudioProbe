@@ -38,6 +38,11 @@
     <category>Engineering</category>
   </categories>
   <releases>
+    <release version="1.0.2" date="2026-12-09">
+      <description>
+        <p>The input and the output must be the same device (or no output): two different devices run on different word clocks and the measurement would drift. I/O setup and the setup wizard no longer accept two devices, and settings saved with two devices ask for a new choice.</p>
+      </description>
+    </release>
     <release version="1.0.1" date="2026-12-09">
       <description>
         <p>Builds on Linux with OpenSSL 4 (the web viewer's certificate).</p>

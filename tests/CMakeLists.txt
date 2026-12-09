@@ -1,5 +1,5 @@
 # Plain C++ unit tests, run with `ctest`. No GUI, no audio hardware needed.
-foreach(name test_ringbuffer test_fft test_generator test_meters test_spectrum test_transfer test_soundlevel test_soundlevels test_spllog test_miccompare test_room test_leveladvisor test_assessment)
+foreach(name test_ringbuffer test_fft test_generator test_meters test_spectrum test_transfer test_soundlevel test_soundlevels test_spllog test_miccompare test_room test_leveladvisor test_assessment test_deviceidentity)
     add_executable(${name} ${name}.cpp)
     target_link_libraries(${name} PRIVATE audioprobe_core)
     add_test(NAME ${name} COMMAND ${name})

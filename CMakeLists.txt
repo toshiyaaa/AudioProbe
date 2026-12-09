@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(AudioProbe
-    VERSION 1.0.1
+    VERSION 1.0.2
     DESCRIPTION "Acoustic measurement for everyone"
     HOMEPAGE_URL "https://apps.fhs.co.jp/audioprobe/"
     LANGUAGES CXX)

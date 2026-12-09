@@ -5,6 +5,7 @@
 #include "app/Theme.h"
 
 #include "audio/AudioSystem.h"
+#include "audio/DeviceIdentity.h"
 
 
 #include <QComboBox>
@@ -84,6 +85,11 @@ DevicePicker::DevicePicker(bool showAdvanced, QWidget *parent)
     noteLabel_ = new QLabel(this);
     noteLabel_->setWordWrap(true);
     outer->addWidget(noteLabel_);
+    mismatchLabel_ = new QLabel(this);
+    mismatchLabel_->setWordWrap(true);
+    theme::alert(mismatchLabel_);
+    mismatchLabel_->hide();
+    outer->addWidget(mismatchLabel_);
 
     connect(apiCombo_, &QComboBox::currentIndexChanged, this, [this] {
         fillDevices(QString(), QString(), true);
@@ -93,9 +99,13 @@ DevicePicker::DevicePicker(bool showAdvanced, QWidget *parent)
     });
     connect(inputCombo_, &QComboBox::currentIndexChanged, this, [this] {
         fillRates(rateCombo_->currentData().toUInt());
+        updateMismatch();
         emit changed();
     });
-    connect(outputCombo_, &QComboBox::currentIndexChanged, this, [this] { emit changed(); });
+    connect(outputCombo_, &QComboBox::currentIndexChanged, this, [this] {
+        updateMismatch();
+        emit changed();
+    });
     connect(rateCombo_, &QComboBox::currentIndexChanged, this, [this] { emit changed(); });
     connect(bufferCombo_, &QComboBox::currentIndexChanged, this, [this] { emit changed(); });
 
@@ -121,6 +131,16 @@ AudioConfig DevicePicker::defaultConfig()
                 c.inputDevice = QString::fromStdString(d.name);
             if (c.outputDevice.isEmpty() && d.outputChannels > 0)
                 c.outputDevice = QString::fromStdString(d.name);
+        }
+        // Different hardware for the default input and output: use the
+        // output of the input's hardware, or none.
+        if (!c.inputDevice.isEmpty() && !ap::audio::sameHardware(api, c.inputDevice.toStdString(), c.outputDevice.toStdString())) {
+            c.outputDevice.clear();
+            for (const auto &d : devs)
+                if (d.outputChannels > 0 && ap::audio::sameHardware(api, c.inputDevice.toStdString(), d.name)) {
+                    c.outputDevice = QString::fromStdString(d.name);
+                    break;
+                }
         }
         break;
     }
@@ -172,6 +192,26 @@ int DevicePicker::outputChannelCount() const
 bool DevicePicker::hasDevices() const
 {
     return !devices_.empty();
+}
+
+bool DevicePicker::sameHardware() const
+{
+    const QString in = inputCombo_->currentData().toString();
+    const QString out = outputCombo_->currentData().toString();
+    if (in.isEmpty() || out.isEmpty() || in == out)
+        return true;
+    const auto *api = currentApi();
+    return api && ap::audio::sameHardware(*api, in.toStdString(), out.toStdString());
+}
+
+void DevicePicker::updateMismatch()
+{
+    const bool mismatch = !sameHardware();
+    mismatchLabel_->setText(mismatch ? tr("The input and the output are different devices. Choose the same device for "
+                                          "both: two devices run on different word clocks, and the measurement would "
+                                          "drift. To measure without the signal generator, choose \"(No output)\".")
+                                     : QString());
+    mismatchLabel_->setVisible(mismatch);
 }
 
 const ap::audio::DeviceInfo *DevicePicker::device(const QString &name, bool input) const
@@ -256,6 +296,17 @@ void DevicePicker::fillDevices(const QString &wantInput, const QString &wantOutp
         inSel = 0;
     inputCombo_->setCurrentIndex(inSel);
     outputCombo_->setCurrentIndex(outSel);
+    // A new choice of defaults: prefer the output of the input's own hardware.
+    if (useDefaults && !sameHardware()) {
+        const QString in = inputCombo_->currentData().toString();
+        int same = 0;  // (No output) when the input's hardware has no output
+        if (const auto *api = currentApi())
+            for (int i = 1; i < outputCombo_->count() && same == 0; ++i)
+                if (ap::audio::sameHardware(*api, in.toStdString(), outputCombo_->itemData(i).toString().toStdString()))
+                    same = i;
+        outputCombo_->setCurrentIndex(same);
+    }
+    updateMismatch();
 
     if (devices_.empty())
         noteLabel_->setText(error.empty()

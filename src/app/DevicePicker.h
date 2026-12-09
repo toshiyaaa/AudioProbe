@@ -30,6 +30,9 @@ public:
     int inputChannelCount() const;
     int outputChannelCount() const;
     bool hasDevices() const;
+    // Input and output are one piece of hardware (or one of them is not used).
+    // The dialogs accept only such a choice.
+    bool sameHardware() const;
 
     // A complete config with the system's default devices, or invalid if none.
     static AudioConfig defaultConfig();
@@ -72,6 +75,8 @@ private:
     QComboBox *bufferCombo_ = nullptr;
     QPushButton *driverPanelButton_ = nullptr;
     QLabel *noteLabel_ = nullptr;
+    QLabel *mismatchLabel_ = nullptr;
+    void updateMismatch();
 };
 
 }  // namespace ap::app
