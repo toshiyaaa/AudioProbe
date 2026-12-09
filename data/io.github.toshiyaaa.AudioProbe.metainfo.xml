@@ -38,9 +38,14 @@
     <category>Engineering</category>
   </categories>
   <releases>
-    <release version="0.1.0" date="2026-12-07" type="development">
+    <release version="1.0.1" date="2026-12-09">
       <description>
-        <p>Development preview: application shell, language switch, audio device list.</p>
+        <p>Builds on Linux with OpenSSL 4 (the web viewer's certificate).</p>
+      </description>
+    </release>
+    <release version="1.0.0" date="2026-12-09">
+      <description>
+        <p>First public version: spectrum (RTA), transfer function, impulse response and sound levels, snapshots, PDF reports with an assessment, English and Japanese.</p>
       </description>
     </release>
   </releases>
