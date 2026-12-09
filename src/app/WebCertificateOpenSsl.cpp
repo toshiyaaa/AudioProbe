@@ -35,15 +35,20 @@ QByteArray createPkcs12(const QStringList &ipv4, const QStringList &dnsNames, in
         RAND_bytes(serial, sizeof serial);
         serial[0] &= 0x7f;  // positive
         BIGNUM *bn = BN_bin2bn(serial, sizeof serial, nullptr);
-        BN_to_ASN1_INTEGER(bn, X509_get_serialNumber(cert));
+        ASN1_INTEGER *sn = BN_to_ASN1_INTEGER(bn, nullptr);
+        X509_set_serialNumber(cert, sn);
+        ASN1_INTEGER_free(sn);
         BN_free(bn);
         X509_gmtime_adj(X509_getm_notBefore(cert), -24L * 3600L);  // clocks of phones are not exact
         X509_gmtime_adj(X509_getm_notAfter(cert), static_cast<long>(days) * 24L * 3600L);
         X509_set_pubkey(cert, key);
-        X509_NAME *name = X509_get_subject_name(cert);
+        // A name of its own (OpenSSL 4 returns the certificate's name as const).
+        X509_NAME *name = X509_NAME_new();
         X509_NAME_add_entry_by_txt(name, "CN", MBSTRING_UTF8,
                                    reinterpret_cast<const unsigned char *>("AudioProbe web viewer"), -1, -1, 0);
+        X509_set_subject_name(cert, name);
         X509_set_issuer_name(cert, name);
+        X509_NAME_free(name);
 
         X509V3_CTX ctx;
         X509V3_set_ctx_nodb(&ctx);
